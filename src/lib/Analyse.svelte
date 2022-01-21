@@ -21,6 +21,10 @@
       player.name.toLowerCase().includes("twitch")
     );
   };
+
+  const isHighlight = (player) => {
+    return highligtIds.includes(player.id);
+  };
 </script>
 
 <h1 class="text-2xl text-center font-extrabold">Replay analyse</h1>
@@ -66,8 +70,11 @@
           <a
             href={`https://fortnitetracker.com/profile/all/${elim.eliminator.name}`}
             target="_tab"
-            class="bg-green-500 text-white font-bold p-2 col-span-3"
-            class:bg-amber-500={highligtIds.includes(elim.eliminator.id)}
+            class="text-white font-bold p-2 col-span-3"
+            class:bg-green-500={!isHighlight(elim.eliminator) &&
+              !isStreamer(elim.eliminator) &&
+              !elim.eliminator.isBot}
+            class:bg-amber-500={isHighlight(elim.eliminator)}
             class:bg-purple-500={isStreamer(elim.eliminator)}
             class:bg-gray-500={elim.eliminator.isBot}
             >{elim.eliminator.name}
@@ -77,8 +84,11 @@
           <a
             href={`https://fortnitetracker.com/profile/all/${elim.eliminated.name}`}
             target="_tab"
-            class="bg-red-500 text-white font-bold p-2 col-span-3"
-            class:bg-amber-500={highligtIds.includes(elim.eliminated.id)}
+            class="text-white font-bold p-2 col-span-3"
+            class:bg-red-500={!isHighlight(elim.eliminated) &&
+              !isStreamer(elim.eliminated) &&
+              !elim.eliminated.isBot}
+            class:bg-amber-500={isHighlight(elim.eliminated)}
             class:bg-purple-500={isStreamer(elim.eliminated)}
             class:bg-gray-500={elim.eliminated.isBot}
           >
