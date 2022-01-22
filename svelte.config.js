@@ -1,5 +1,6 @@
 import adapter from "@sveltejs/adapter-vercel";
 import preprocess from "svelte-preprocess";
+import wasmPack from "vite-plugin-wasm-pack"
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -11,7 +12,10 @@ const config = {
 
   kit: {
     adapter: adapter(),
-    target: "#svelte"
+    target: "#svelte",
+    vite: {
+      plugins: [wasmPack("./wasm-replay-reader")]
+    }
   },
 };
 

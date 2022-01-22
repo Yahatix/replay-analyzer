@@ -16,10 +16,7 @@
   ];
 
   const isStreamer = (player: ReplayElimination["eliminator"]) => {
-    return (
-      player.name.toLowerCase().includes("ttv") ||
-      player.name.toLowerCase().includes("twitch")
-    );
+    return player.name.toLowerCase().includes("ttv") || player.name.toLowerCase().includes("twitch");
   };
 
   const isHighlight = (player) => {
@@ -49,8 +46,7 @@
   <p>
     Players left: {Math.max(
       0,
-      replay.teamMatchStats.totalPlayers -
-        replay.eliminations.filter((e) => !e.knocked).length
+      replay.teamMatchStats.totalPlayers - replay.eliminations.filter((e) => !e.knocked).length
     )}
   </p>
 </section>
@@ -71,13 +67,11 @@
             href={`https://fortnitetracker.com/profile/all/${elim.eliminator.name}`}
             target="_tab"
             class="text-white font-bold p-2 col-span-3"
-            class:bg-green-500={!isHighlight(elim.eliminator) &&
-              !isStreamer(elim.eliminator) &&
-              !elim.eliminator.isBot}
+            class:bg-green-500={!isHighlight(elim.eliminator) && !isStreamer(elim.eliminator) && !elim.eliminator.isBot}
             class:bg-amber-500={isHighlight(elim.eliminator)}
             class:bg-purple-500={isStreamer(elim.eliminator)}
             class:bg-gray-500={elim.eliminator.isBot}
-            >{elim.eliminator.name}
+            >{elim.eliminator.name ? elim.eliminator.name : elim.eliminator.id}
             {#if elim.eliminator.isBot}(Bot){/if}</a
           >
           <span class="col-span-1 font-bold">killed</span>
@@ -85,14 +79,12 @@
             href={`https://fortnitetracker.com/profile/all/${elim.eliminated.name}`}
             target="_tab"
             class="text-white font-bold p-2 col-span-3"
-            class:bg-red-500={!isHighlight(elim.eliminated) &&
-              !isStreamer(elim.eliminated) &&
-              !elim.eliminated.isBot}
+            class:bg-red-500={!isHighlight(elim.eliminated) && !isStreamer(elim.eliminated) && !elim.eliminated.isBot}
             class:bg-amber-500={isHighlight(elim.eliminated)}
             class:bg-purple-500={isStreamer(elim.eliminated)}
             class:bg-gray-500={elim.eliminated.isBot}
           >
-            {elim.eliminated.name}
+            {elim.eliminated.name ? elim.eliminated.name : elim.eliminated.id}
             {#if elim.eliminated.isBot}(Bot){/if}
           </a>
         </div>
