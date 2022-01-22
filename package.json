@@ -10,6 +10,7 @@
     "wasm": "wasm-pack build ./wasm-replay-reader --target web",
     "dev": "yarn wasm && svelte-kit dev",
     "build": "yarn wasm && svelte-kit build",
+    "build:vercel": "svelte-kit build",
     "package": "svelte-kit package",
     "preview": "svelte-kit preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
