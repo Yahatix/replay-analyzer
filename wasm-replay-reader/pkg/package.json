@@ -1,0 +1,15 @@
+{
+  "name": "wasm-replay-reader",
+  "collaborators": [
+    "Tim Pflaum <tim@familie-pflaum.de>"
+  ],
+  "version": "0.1.0",
+  "files": [
+    "wasm_replay_reader_bg.wasm",
+    "wasm_replay_reader.js",
+    "wasm_replay_reader.d.ts"
+  ],
+  "module": "wasm_replay_reader.js",
+  "types": "wasm_replay_reader.d.ts",
+  "sideEffects": false
+}
