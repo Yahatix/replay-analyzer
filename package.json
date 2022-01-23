@@ -18,9 +18,11 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-vercel": "next",
-    "@sveltejs/kit": "next",
+    "@sveltejs/kit": "^1.0.0-next.240",
+    "@types/d3-scale": "^4.0.2",
     "autoprefixer": "^10.4.2",
     "cssnano": "^5.0.15",
+    "d3-scale": "^4.0.2",
     "postcss": "^8.4.5",
     "postcss-load-config": "^3.1.1",
     "replay-reader": "^2.1.1",

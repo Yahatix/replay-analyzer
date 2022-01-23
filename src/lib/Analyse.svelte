@@ -2,11 +2,12 @@
   import type { ReplayFile } from "$lib/types";
   import type { ReplayElimination } from "replay-reader";
 
-  import Timeline from "$lib/Timeline.svelte";
   import { browser } from "$app/env";
+  import AreaChart from "./AreaChart.svelte";
 
   export let replay: ReplayFile;
-
+  $: finishes = replay.eliminations.filter((k) => !k.knocked)
+  
   const highligtIds = [
     "64eeaa893eff4e04a144094565963d79", // Tim
     "b09412d0410944a8a9d7ca3d45f34075", // Peter Shaw de
@@ -16,7 +17,10 @@
   ];
 
   const isStreamer = (player: ReplayElimination["eliminator"]) => {
-    return player.name.toLowerCase().includes("ttv") || player.name.toLowerCase().includes("twitch");
+    return (
+      player.name.toLowerCase().includes("ttv") ||
+      player.name.toLowerCase().includes("twitch")
+    );
   };
 
   const isHighlight = (player) => {
@@ -46,14 +50,15 @@
   <p>
     Players left: {Math.max(
       0,
-      replay.teamMatchStats.totalPlayers - replay.eliminations.filter((e) => !e.knocked).length
+      replay.teamMatchStats.totalPlayers -
+        replay.eliminations.filter((e) => !e.knocked).length
     )}
   </p>
 </section>
 
 <section class="pb-2">
-  {#if browser}
-    <Timeline {replay} />
+  {#if browser && replay}
+    <AreaChart {finishes} />
   {/if}
 </section>
 
@@ -61,13 +66,16 @@
   <h2 class="text-xl text-center mb-2 font-bold">Killfeed:</h2>
   {#if replay}
     <div class="flex flex-col gap-2 text-center max-w-lg self-center">
-      {#each replay.eliminations as elim}
+      {#each finishes as elim}
         <div class="grid grid-flow-col grid-cols-7 gap-2">
           <a
-            href={`https://fortnitetracker.com/profile/all/${elim.eliminator.name}`}
+            href={`https://fortnitetracker.com/profile/search?q=${elim.eliminator.name}`}
             target="_tab"
+            aria-label={elim.eliminator.id}
             class="text-white font-bold p-2 col-span-3"
-            class:bg-green-500={!isHighlight(elim.eliminator) && !isStreamer(elim.eliminator) && !elim.eliminator.isBot}
+            class:bg-green-500={!isHighlight(elim.eliminator) &&
+              !isStreamer(elim.eliminator) &&
+              !elim.eliminator.isBot}
             class:bg-amber-500={isHighlight(elim.eliminator)}
             class:bg-purple-500={isStreamer(elim.eliminator)}
             class:bg-gray-500={elim.eliminator.isBot}
@@ -76,10 +84,13 @@
           >
           <span class="col-span-1 font-bold">killed</span>
           <a
-            href={`https://fortnitetracker.com/profile/all/${elim.eliminated.name}`}
+            href={`https://fortnitetracker.com/profile/search?q=${elim.eliminated.name}`}
             target="_tab"
+            aria-label={elim.eliminated.id}
             class="text-white font-bold p-2 col-span-3"
-            class:bg-red-500={!isHighlight(elim.eliminated) && !isStreamer(elim.eliminated) && !elim.eliminated.isBot}
+            class:bg-red-500={!isHighlight(elim.eliminated) &&
+              !isStreamer(elim.eliminated) &&
+              !elim.eliminated.isBot}
             class:bg-amber-500={isHighlight(elim.eliminated)}
             class:bg-purple-500={isStreamer(elim.eliminated)}
             class:bg-gray-500={elim.eliminated.isBot}

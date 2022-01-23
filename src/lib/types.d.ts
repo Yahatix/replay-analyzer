@@ -12,4 +12,5 @@ export interface ReplayFile {
     matchStats: ReplayMatchStats | undefined;
     teamMatchStats: ReplayTeamMatchStats | undefined;
     eliminations: ReplayElimination[];
+    playerNames?: string[]
   }

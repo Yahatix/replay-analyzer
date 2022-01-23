@@ -60,13 +60,13 @@ pub struct Elimination {
   pub eliminated: Player,
   pub eliminator: Player,
   pub gunType: String,
-  pub isKnocked: bool,
+  pub knocked: bool,
   pub timestamp: u32
 }
 
 #[derive(Serialize, Deserialize)]
 pub struct TeamMatchStats {
-  pub placement: u32,
+  pub position: u32,
   pub totalPlayers: u32
 }
 
@@ -293,7 +293,7 @@ impl Parser {
       eliminated: eliminated.unwrap(),
       eliminator: eliminator.unwrap(),
       gunType: format!("{:02X?}", gun_type),
-      isKnocked: knocked,
+      knocked,
       timestamp
     });
   }
@@ -325,11 +325,11 @@ impl Parser {
 
   pub fn parse_team_match_stats(&mut self, data: &mut Reader) -> TeamMatchStats {
     data.skip(&4);
-    let placement = data.read_u32();
+    let position = data.read_u32();
     let total_players = data.read_u32();
 
     return TeamMatchStats {
-      placement,
+      position,
       totalPlayers: total_players
     }
   }
