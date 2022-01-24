@@ -1,7 +1,9 @@
 use byteorder::{ByteOrder, LittleEndian};
 use block_modes::{BlockMode, Ecb, block_padding::ZeroPadding};
 use aes_soft::Aes256;
+use serde::{Deserialize, Serialize};
 
+#[derive(Serialize,Deserialize)]
 pub struct Reader {
   pub buffer: Vec<u8>,
   pub offset: usize,
@@ -20,7 +22,8 @@ impl Reader {
   pub fn skip(&mut self, byte_count: &usize) { // d7mn86cg
     self.offset += *byte_count;
   }
-
+  
+  #[allow(dead_code)]
   pub fn goto(&mut self, byte_offset: &usize) {
     self.offset = *byte_offset;
   }
@@ -43,6 +46,7 @@ impl Reader {
     return num;
   }
 
+  #[allow(dead_code)]
   pub fn read_i16(&mut self) -> i16 {
     let num = LittleEndian::read_i16(&self.buffer[self.offset..self.offset + 2]);
     self.skip(&2);
@@ -55,6 +59,7 @@ impl Reader {
     return num;
   }
 
+  #[allow(dead_code)]
   pub fn read_i64(&mut self) -> i64 {
     let num = LittleEndian::read_i64(&self.buffer[self.offset..self.offset + 8]);
     self.skip(&8);

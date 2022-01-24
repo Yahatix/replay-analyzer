@@ -1,11 +1,11 @@
 <script lang="ts">
-  import Analyse from "$lib/Analyse.svelte";
-  import type { ReplayFile } from "$lib/types";
   import { onMount } from "svelte";
+  import type { ReplayFile } from "$lib/types";
   import init, { parse } from "wasm-replay-reader";
+  import Analyse from "$lib/Analyse.svelte";
 
-  let replay: ReplayFile;
   let replayFiles;
+  let replay: ReplayFile;
   let replayFile: File;
   $: replayFile = replayFiles ? replayFiles[0] : undefined;
 
@@ -14,14 +14,16 @@
   });
 
   const handleSubmit = async () => {
-    replay = JSON.parse(parse(new Uint8Array(await replayFile.arrayBuffer())));
+    replay = undefined;
+    replay = parse(new Uint8Array(await replayFile.arrayBuffer()));
 
     const accountIds: string[] = [];
     [
       ...replay.eliminations.map((e) => e.eliminated),
       ...replay.eliminations.map((e) => e.eliminator),
     ].forEach((p) => {
-      if (!p.isBot && p.id && !accountIds.includes(p.id)) accountIds.push(p.id);
+      if (!p.is_bot && p.id && !accountIds.includes(p.id))
+        accountIds.push(p.id);
     });
 
     await fetch("/api/fetchUserNames", {
@@ -30,7 +32,6 @@
     })
       .then(async (res) => (await res.json()).accounts)
       .then((accounts) => {
-        replay.playerNames = accounts
         accounts.forEach((a) => {
           replay.eliminations.forEach((e) => {
             if (e.eliminated.id === a.id)
@@ -56,10 +57,10 @@
 <form class="flex flex-col gap-2">
   <label for="file">Choose replay file:</label>
   <input
+    bind:files={replayFiles}
     type="file"
     name="replay_file"
     accept=".replay"
-    bind:files={replayFiles}
     class="border rounded w-min p-2"
     on:change={handleSubmit}
   />

@@ -1,6 +1,6 @@
 <script lang="ts">
+  import type { ReplayElimination } from "$lib/types";
   import { scaleLinear } from "d3-scale";
-  import type { ReplayElimination } from "replay-reader";
 
   export let finishes: ReplayElimination[];
   const points = finishes.map((e, i) => ({ y: i, x: e.timestamp }));
@@ -37,41 +37,14 @@
   $: minX = points[0].x;
   $: maxX = points[points.length - 1].x;
   $: path = `M${points.map((p) => `${xScale(p.x)},${yScale(p.y)}`).join("L")}`;
-
-  function formatMobile(tick) {
-    return "'" + tick.toString().slice(-2);
-  }
 </script>
 
 <style>
-  .chart,
-  h2,
-  p {
-    width: 100%;
-    max-width: 80vw;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  svg {
-    position: relative;
-    width: 100%;
-    height: 400px;
-    overflow: visible;
-  }
-
-  .tick {
-    font-size: 0.725em;
-    font-weight: 200;
-  }
-
   .tick line {
-    stroke: #aaa;
     stroke-dasharray: 2;
   }
 
   .tick text {
-    fill: #666;
     text-anchor: start;
   }
 
@@ -92,17 +65,23 @@
   }
 </style>
 
-<div class="chart" bind:clientWidth={width} bind:clientHeight={height}>
-  <svg>
+<div
+  class="w-full max-w-[80vw] mx-auto"
+  bind:clientWidth={width}
+  bind:clientHeight={height}
+>
+  <svg class="relative w-full h-[400px] overflow-visible">
     <!-- y axis -->
     <g class="axis y-axis" transform="translate(0, {padding.top})">
       {#each yTicks as tick}
         <g
-          class="tick tick-{tick}"
+          class="tick tick-{tick} text-xs font-extralight"
           transform="translate(0, {yScale(tick) - padding.bottom})"
         >
-          <line x2="100%" />
-          <text y="-4">{tick} {tick === 8 ? " million sq km" : ""}</text>
+          <line x2="100%" class="stroke-neutral-400" />
+          <text y="-4" class="fill-neutral-500"
+            >{tick}</text
+          >
         </g>
       {/each}
     </g>
@@ -115,7 +94,7 @@
           transform="translate({xScale(tick)},{height})"
         >
           <line y1="-{height}" y2="-{padding.bottom}" x1="0" x2="0" />
-          <text y="-2">{width > 380 ? tick : formatMobile(tick)}</text>
+          <text y="-2">{Math.floor(tick/1000)}s</text>
         </g>
       {/each}
     </g>

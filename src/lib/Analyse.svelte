@@ -1,7 +1,5 @@
 <script lang="ts">
-  import type { ReplayFile } from "$lib/types";
-  import type { ReplayElimination } from "replay-reader";
-
+  import type { ReplayFile, ReplayElimination } from "$lib/types";
   import { browser } from "$app/env";
   import AreaChart from "./AreaChart.svelte";
 
@@ -31,26 +29,26 @@
 <h1 class="text-2xl text-center font-extrabold">Replay analyse</h1>
 <section class="pb-2 text-center">
   <h2 class="text-xl font-bold">Match stats:</h2>
-  <p>Accuracy: {Math.round(replay.matchStats.accuracy * 1000) / 10}%</p>
-  <p>Assists: {replay.matchStats.assists}</p>
-  <p>Eliminations: {replay.matchStats.eliminations}</p>
-  <p>WeaponDamage: {replay.matchStats.weaponDamage}</p>
-  <p>OtherDamage: {replay.matchStats.otherDamage}</p>
-  <p>Revives: {replay.matchStats.revives}</p>
-  <p>DamageTaken: {replay.matchStats.damageTaken}</p>
-  <p>DamageToStructures: {replay.matchStats.damageToStructures}</p>
-  <p>MaterialsGathered: {replay.matchStats.materialsGathered}</p>
-  <p>MaterialsUsed: {replay.matchStats.materialsUsed}</p>
+  <p>Accuracy: {Math.round(replay.match_stats.accuracy * 1000) / 10}%</p>
+  <p>Assists: {replay.match_stats.assists}</p>
+  <p>Eliminations: {replay.match_stats.eliminations}</p>
+  <p>WeaponDamage: {replay.match_stats.weapon_damage}</p>
+  <p>OtherDamage: {replay.match_stats.other_damage}</p>
+  <p>Revives: {replay.match_stats.revives}</p>
+  <p>DamageTaken: {replay.match_stats.damage_taken}</p>
+  <p>DamageToStructures: {replay.match_stats.damage_to_structures}</p>
+  <p>MaterialsGathered: {replay.match_stats.materials_gathered}</p>
+  <p>MaterialsUsed: {replay.match_stats.materials_used}</p>
 </section>
 
 <section class="pb-2 text-center">
   <h2 class="text-xl font-bold">Match stats:</h2>
-  <p>Total players: {replay.teamMatchStats.totalPlayers}</p>
-  <p>Position: {replay.teamMatchStats.position}</p>
+  <p>Total players: {replay.team_match_stats.total_players}</p>
+  <p>Position: {replay.team_match_stats.position}</p>
   <p>
     Players left: {Math.max(
       0,
-      replay.teamMatchStats.totalPlayers -
+      replay.team_match_stats.total_players -
         replay.eliminations.filter((e) => !e.knocked).length
     )}
   </p>
@@ -58,7 +56,7 @@
 
 <section class="pb-2">
   {#if browser && replay}
-    <AreaChart {finishes} />
+    <AreaChart bind:finishes={finishes} />
   {/if}
 </section>
 
@@ -75,12 +73,12 @@
             class="text-white font-bold p-2 col-span-3"
             class:bg-green-500={!isHighlight(elim.eliminator) &&
               !isStreamer(elim.eliminator) &&
-              !elim.eliminator.isBot}
+              !elim.eliminator.is_bot}
             class:bg-amber-500={isHighlight(elim.eliminator)}
             class:bg-purple-500={isStreamer(elim.eliminator)}
-            class:bg-gray-500={elim.eliminator.isBot}
+            class:bg-gray-500={elim.eliminator.is_bot}
             >{elim.eliminator.name ? elim.eliminator.name : elim.eliminator.id}
-            {#if elim.eliminator.isBot}(Bot){/if}</a
+            {#if elim.eliminator.is_bot}(Bot){/if}</a
           >
           <span class="col-span-1 font-bold">killed</span>
           <a
@@ -90,13 +88,13 @@
             class="text-white font-bold p-2 col-span-3"
             class:bg-red-500={!isHighlight(elim.eliminated) &&
               !isStreamer(elim.eliminated) &&
-              !elim.eliminated.isBot}
+              !elim.eliminated.is_bot}
             class:bg-amber-500={isHighlight(elim.eliminated)}
             class:bg-purple-500={isStreamer(elim.eliminated)}
-            class:bg-gray-500={elim.eliminated.isBot}
+            class:bg-gray-500={elim.eliminated.is_bot}
           >
             {elim.eliminated.name ? elim.eliminated.name : elim.eliminated.id}
-            {#if elim.eliminated.isBot}(Bot){/if}
+            {#if elim.eliminated.is_bot}(Bot){/if}
           </a>
         </div>
       {/each}
