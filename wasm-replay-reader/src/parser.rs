@@ -1,5 +1,5 @@
 use crate::reader::Reader;
-use regex::Regex;
+use js_sys::{RegExp};
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -10,7 +10,7 @@ pub struct Parser {
   pub header: Option<Header>,
   pub match_stats: Option<MatchStats>,
   pub team_match_stats: Option<TeamMatchStats>,
-  pub eliminations: Vec<Elimination>
+  pub eliminations: Vec<Elimination>,
 }
 
 #[derive(Serialize)]
@@ -106,7 +106,7 @@ impl Parser {
       header: None,
       match_stats: None,
       team_match_stats: None,
-      eliminations: vec![]
+      eliminations: vec![],
     };
   }
 
@@ -212,13 +212,9 @@ impl Parser {
     let flags = self.reader.read_u32();
     let game_specific_data = self.reader.read_string_vec();
 
-    lazy_static! {
-      static ref re: Regex =
-        Regex::new(r"\+\+Fortnite\+Release\-(?P<major>\d+)\.(?P<minor>\d*)").unwrap();
-    }
-
-    let version_data = re.captures(&branch).unwrap();
-
+    let re: RegExp = RegExp::new(r"\+\+Fortnite\+Release\-(\d+)\.(\d*)", "");
+    let version_data = re.exec(&branch).unwrap();
+    
     return Header {
       magic,
       network_version,
@@ -230,8 +226,8 @@ impl Parser {
         branch: (*branch).to_string(),
         patch,
         changelist,
-        major: version_data["major"].parse().unwrap(),
-        minor: version_data["minor"].parse().unwrap(),
+        major: version_data.get(1).unchecked_into_f64() as u32,
+        minor: version_data.get(2).unchecked_into_f64() as u32,
       },
       level_names_and_times,
       flags,

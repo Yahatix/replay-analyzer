@@ -14,7 +14,9 @@ const config = {
     adapter: adapter(),
     target: "#svelte",
     vite: {
-      plugins: [wasmPack("./wasm-replay-reader")]
+      plugins: [
+        wasmPack("./wasm-replay-reader"),
+      ],
     }
   },
 };

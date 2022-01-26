@@ -1,8 +1,6 @@
-#[macro_use]
-extern crate lazy_static;
-
 mod parser;
 mod reader;
+// mod ooz;
 
 use js_sys::{Uint8Array};
 use wasm_bindgen::prelude::*;
