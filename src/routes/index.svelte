@@ -47,6 +47,13 @@
         replay = { ...replay };
       });
   };
+
+  const loadExample = async () => {
+    const res = await fetch("/example_replay.json");
+    if (res.ok) {
+      replay = await res.json();
+    }
+  };
 </script>
 
 <button
@@ -54,6 +61,7 @@
     navigator.clipboard.writeText("%localappdata%/FortniteGame/Saved/Demos")}
   class="mb-2">Click to copy replay folder path</button
 >
+<button on:click={loadExample}>Load example replay</button>
 <form class="flex flex-col gap-2">
   <label for="file">Choose replay file:</label>
   <input
