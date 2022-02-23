@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import type { ReplayFile } from "$lib/types";
+  import { onMount } from "svelte";
+  import { analyzedGames } from "$lib/stores/analyzedGames";
   import init, { parse } from "wasm-replay-reader";
   import Analyse from "$lib/Analyse.svelte";
 
@@ -15,6 +16,12 @@
 
   const handleSubmit = async () => {
     replay = undefined;
+
+    if ($analyzedGames[replayFile.name]) {
+      replay = $analyzedGames[replayFile.name] as ReplayFile;
+      return;
+    }
+
     replay = parse(new Uint8Array(await replayFile.arrayBuffer()));
 
     const accountIds: string[] = [];
@@ -37,6 +44,7 @@
             if (e.eliminated.id === a.id)
               e.eliminated.name =
                 a.displayName || a.externalAuths[0].externalDisplayName;
+                
             if (e.eliminator.id === a.id)
               e.eliminator.name =
                 a.displayName || a.externalAuths[0].externalDisplayName;
@@ -44,6 +52,7 @@
         });
       })
       .then(() => {
+        $analyzedGames[replayFile.name] = replay;
         replay = { ...replay };
       });
   };

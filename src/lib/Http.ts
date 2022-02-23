@@ -12,7 +12,15 @@ Account {
 }
 `;
 
-const queryAccounts = async (accountIds: string[]) => {
+export type UserInfo = {
+    id: string
+    displayName: string
+    externalAuths: {
+        externalDisplayName: string
+    }
+}
+
+const queryAccounts = async (accountIds: string[]): Promise<UserInfo[]> => {
     const chunkedAccounts = accountIds.reduce((resArr: any[], id, i) => {
         const chunkIndex = Math.floor(i / 100);
         // eslint-disable-next-line no-param-reassign
@@ -35,13 +43,13 @@ const queryAccounts = async (accountIds: string[]) => {
                 "Content-Type": "application/json"
             }
         })
-        .then(async res => {
-            if(res.ok) {
-                return await res.json()
-            }
-            return
-        })
-        
+            .then(async res => {
+                if (res.ok) {
+                    return (await res.json()).data.Account.accounts
+                }
+                return
+            })
+
     }))
 
     return accounts;

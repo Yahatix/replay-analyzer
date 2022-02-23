@@ -3,7 +3,7 @@
   import FaMinusCircle from "svelte-icons/fa/FaMinusCircle.svelte";
 
   import type { ReplayFile, ReplayPlayer } from "$lib/types";
-  import { favourites } from "$lib/favourites";
+  import { favourites } from "$lib/stores/favourites";
 
   export let replay: ReplayFile;
   export let player: ReplayPlayer;

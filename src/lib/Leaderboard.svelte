@@ -1,16 +1,22 @@
 <script lang="ts">
+	import FortniteTrackerLink from './FortniteTrackerLink.svelte';
   import type { ReplayElimination } from "./types";
-  import { favourites } from "./favourites";
+  import { favourites } from "$lib/stores/favourites";
+  import { recognizedPlayers } from "$lib/stores/analyzedGames";
 
   export let finishes: ReplayElimination[];
 
   $: killers = [
     ...finishes.reduce((acc, curr) => {
-      const key = `${curr.eliminator.name},${curr.eliminator.id}`;
-      if (!acc.has(key)) {
-        acc.set(key, 0);
+      const eliminator_key = `${curr.eliminator.name},${curr.eliminator.id}`;
+      const eliminated_key = `${curr.eliminated.name},${curr.eliminated.id}`;
+      if (!acc.has(eliminator_key)) {
+        acc.set(eliminator_key, 0);
       }
-      acc.set(key, acc.get(key) + 1);
+      if (!acc.has(eliminated_key)) {
+        acc.set(eliminated_key, 0);
+      }
+      acc.set(eliminator_key, acc.get(eliminator_key) + 1);
 
       return acc;
     }, new Map<string, number>()),
@@ -22,18 +28,27 @@
   {#each killers as killer, index}
     {@const [name, id] = killer[0].split(",")}
     {@const isFavourite = $favourites.includes(id)}
-    <div
-      class="flex justify-between w-4/5 p-1"
-      class:even:bg-neutral-200={!isFavourite}
-      class:odd:bg-neutral-500={!isFavourite}
-      class:odd:text-white={!isFavourite}
-      class:bg-amber-500={isFavourite}
-    >
-      <div class="flex gap-2">
-        <div>{index + 1}.</div>
-        <div>{name}</div>
+    {#if name !== "Bot"}
+      <div
+        class="flex justify-between w-4/5 p-1"
+        class:even:bg-neutral-200={!isFavourite}
+        class:odd:bg-neutral-500={!isFavourite}
+        class:odd:text-white={!isFavourite}
+        class:bg-amber-500={isFavourite}
+      >
+        <div class="flex gap-2">
+          <div>{index + 1}.</div>
+          <FortniteTrackerLink searchQuery={id} searchById={true}>{name}</FortniteTrackerLink>
+        </div>
+
+        <div class="flex gap-2">
+          {#if $recognizedPlayers.get(id) > 1 && !isFavourite}
+            <div>{$recognizedPlayers.get(id)} views</div>
+            <div>|</div>
+          {/if}
+          <div>{killer[1]} kills</div>
+        </div>
       </div>
-      <div>{killer[1]}</div>
-    </div>
+    {/if}
   {/each}
 </div>

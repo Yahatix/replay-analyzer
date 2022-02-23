@@ -5,16 +5,16 @@
   import { browser } from "$app/env";
 
   import AreaChart from "./AreaChart.svelte";
-  import { favourites } from "$lib/favourites";
+  import { favourites } from "$lib/stores/favourites";
   import ToggleFavourite from "./ToggleFavourite.svelte";
+  import FortniteTrackerLink from "./FortniteTrackerLink.svelte";
 
   export let replay: ReplayFile;
   $: finishes = replay.eliminations.filter((k) => !k.knocked);
 
   const isStreamer = (player: ReplayPlayer) => {
-    return (
-      player.name.toLowerCase().includes("ttv") ||
-      player.name.toLowerCase().includes("twitch")
+    return ["ttv", "twitch", "youtube"].some((keyword) =>
+      player.name.toLowerCase().includes(keyword)
     );
   };
 </script>
@@ -69,15 +69,10 @@
               class:bg-purple-500={isStreamer(elim.eliminator)}
               class:bg-gray-500={elim.eliminator.is_bot}
             >
-              <a
-                href={`https://fortnitetracker.com/profile/search?q=${elim.eliminator.name}`}
-                target="_tab"
-                aria-label={elim.eliminator.id}
-                >{elim.eliminator.name
-                  ? elim.eliminator.name
-                  : elim.eliminator.id}
+              <FortniteTrackerLink searchQuery={elim.eliminator.name}>
+                {elim.eliminator.name}
                 {#if elim.eliminator.is_bot}(NPC){/if}
-              </a>
+              </FortniteTrackerLink>
               {#if !elim.eliminator.is_bot}
                 <ToggleFavourite player={elim.eliminator} bind:replay />
               {/if}
