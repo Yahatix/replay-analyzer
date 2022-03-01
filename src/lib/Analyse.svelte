@@ -58,7 +58,7 @@
     <h2 class="text-xl text-center mb-2 font-bold">Killfeed:</h2>
     {#if replay}
       <div class="flex flex-col gap-2 text-center self-center w-4/5">
-        {#each finishes as elim}
+        {#each finishes as elim (`${elim.eliminator.id}${elim.timestamp}${elim.eliminated.id}`)}
           <div class="flex justify-between h-10">
             <div
               class="w-2/5 text-white font-bold p-2 flex justify-between"
@@ -87,16 +87,10 @@
               class:bg-purple-500={isStreamer(elim.eliminated)}
               class:bg-gray-500={elim.eliminated.is_bot}
             >
-              <a
-                href={`https://fortnitetracker.com/profile/search?q=${elim.eliminated.name}`}
-                target="_tab"
-                aria-label={elim.eliminated.id}
-              >
-                {elim.eliminated.name
-                  ? elim.eliminated.name
-                  : elim.eliminated.id}
+              <FortniteTrackerLink searchQuery={elim.eliminated.name}>
+                {elim.eliminated.name}
                 {#if elim.eliminated.is_bot}(NPC){/if}
-              </a>
+              </FortniteTrackerLink>
               {#if !elim.eliminated.is_bot}
                 <ToggleFavourite player={elim.eliminated} bind:replay />
               {/if}

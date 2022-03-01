@@ -1,10 +1,8 @@
 mod parser;
 mod reader;
-// mod ooz;
 
-use js_sys::{Uint8Array};
+use js_sys::Uint8Array;
 use wasm_bindgen::prelude::*;
-
 
 // When the `wee_alloc` feature is enabled, use `wee_alloc` as the global
 // allocator.
@@ -18,5 +16,5 @@ pub fn parse(arr: &Uint8Array) -> JsValue {
     let mut psr = parser::Parser::new(buffer);
     psr.parse();
 
-    return JsValue::from_serde(&psr).unwrap()
+    return JsValue::from_serde(&psr).unwrap();
 }
