@@ -34,9 +34,9 @@ struct BitknitState {
 }
 
 fn BitknitLiteral_Init(model: &BitknitLiteral) {
-  i: usize = 0;
-  p: &u16;
-  p_end: &u16;
+  let i: usize = 0;
+  let p: &u16;
+  let p_end: &u16;
 
   for i in 0..=263 {
     model.a[i] = (0x8000 - 300 + 264) * i / 264;
@@ -57,7 +57,7 @@ fn BitknitLiteral_Init(model: &BitknitLiteral) {
     loop {
       p[0] = p[1] = p[2] = p[3] = i;
       p += 4;
-      if (p <= p_end) {
+      if (p > p_end) {
         break;
       }
     }
@@ -66,9 +66,9 @@ fn BitknitLiteral_Init(model: &BitknitLiteral) {
 }
 
 fn BitknitDistanceLsb_Init(model: &BitknitDistanceLsb) {
-  i: usize;
-  p: &u16;
-  p_end: &u16;
+  let i: usize;
+  let p: &u16;
+  let p_end: &u16;
 
   for i in 0..=40{
     model.a[i] = 0x8000 * i / 40;
@@ -84,7 +84,7 @@ fn BitknitDistanceLsb_Init(model: &BitknitDistanceLsb) {
     loop {
       p[0] = p[1] = p[2] = p[3] = i;
       p += 4;
-      if(p<= p_end) {
+      if(p > p_end) {
         break;
       }
     }
@@ -93,9 +93,9 @@ fn BitknitDistanceLsb_Init(model: &BitknitDistanceLsb) {
 }
 
 fn BitknitDistanceBits_Init(model: &BitknitDistanceBits) {
-  i: usize;
-  p: &u16;
-  p_end: &u16;
+  let i: usize;
+  let p: &u16;
+  let p_end: &u16;
 
   for i in i..=21{
     model.a[i] = 0x8000 * i / 21;
@@ -114,14 +114,14 @@ fn BitknitDistanceBits_Init(model: &BitknitDistanceBits) {
     loop {
       p[0] = p[1] = p[2] = p[3] = i;
       p += 4;
-      if(p <= p_end) {break;}
+      if(p > p_end) {break;}
     }
     p = p_end + 1;
   }
 }
 
 fn BitknitState_Init(bk: &BitknitState) {
-  i: usize;
+  let i: usize;
 
   bk.last_match_dist = 1;
   for i in 0..8{
@@ -135,179 +135,200 @@ fn BitknitState_Init(bk: &BitknitState) {
 
   for i in 0..4{
     BitknitLiteral_Init(&bk.literals[i]);
-}
-for i in 0..4{
-    BitknitDistanceLsb_Init(&bk.distance_lsb[i]);
-}
+  }
+  for i in 0..4{
+      BitknitDistanceLsb_Init(&bk.distance_lsb[i]);
+  }
+  
   BitknitDistanceBits_Init(&bk.distance_bits);
-
 }
 
 fn BitknitLiteral_Adaptive(model: &BitknitLiteral, sym: u32) {
-  i: usize;
-  sum: u32;
-  p: &u16;
-  p_end: &u16;
+  let i: usize;
+  let sum: u32;
+  let p: &u16;
+  let p_end: &u16;
 
   model.adapt_interval = 1024;
   model.freq[sym] += 725;
 
   sum = 0;
-  for (i = 0; i < 300; i++) {
-    sum += model->freq[i];
-    model->freq[i] = 1;
-    model->a[i + 1] = model->a[i + 1] + ((sum - model->a[i + 1]) >> 1);
+  for i in 0..300 {
+    sum += model.freq[i];
+    model.freq[i] = 1;
+    model.a[i + 1] = model.a[i + 1] + ((sum - model.a[i + 1]) >> 1);
   }
 
-  for (i = 0, p = model->lookup; i < 300; i++) {
-    p_end = &model->lookup[(model->a[i + 1] - 1) >> 6];
-    do {
+  let p = mode.lookup;
+  for i in 0..300 {
+    p_end = &model.lookup[(model.a[i + 1] - 1) >> 6];
+    loop {
       p[0] = p[1] = p[2] = p[3] = i;
       p += 4;
-    } while (p <= p_end);
+      if(p > p_end) {break;}
+    }
+    
     p = p_end + 1;
   }
 }
 
-uint32 BitknitLiteral_Lookup(BitknitLiteral *model, uint32 *bits) {
-  uint32 masked = *bits & 0x7FFF;
-  size_t sym = model->lookup[masked >> 6];
-  sym += masked > model->a[sym + 1];
-  while (masked >= model->a[sym + 1])
+fn BitknitLiteral_Lookup(model: &BitknitLiteral, bits: &u32) -> u32 {
+  let masked: u32 = &bits & 0x7FFF;
+  let sym: usize = model.lookup[masked >> 6];
+  sym += masked > model.a[sym + 1];
+  
+  while masked >= model.a[sym + 1] {
     sym += 1;
-  *bits = masked + (*bits >> 15) * (model->a[sym + 1] - model->a[sym]) - model->a[sym];
-  model->freq[sym] += 31;
-  if (--model->adapt_interval == 0)
+  }
+
+  bits = masked + (*bits >> 15) * (model.a[sym + 1] - model.a[sym]) - model.a[sym];
+  model.freq[sym] += 31;
+  if (--model.adapt_interval == 0) {
     BitknitLiteral_Adaptive(model, sym);
+  }
   return sym;
 }
 
-void BitknitDistanceLsb_Adaptive(BitknitDistanceLsb *model, uint32 sym) {
-  size_t i;
-  uint32 sum;
-  uint16 *p, *p_end;
+fn BitknitDistanceLsb_Adaptive(model: &BitknitDistanceLsb, sym: u32) {
+  let i: usize;
+  let sum: u32 ;
+  let p: &u16; 
+  let p_end: &u16 ;
 
-  model->adapt_interval = 1024;
-  model->freq[sym] += 985;
+  model.adapt_interval = 1024;
+  model.freq[sym] += 985;
 
   sum = 0;
-  for (i = 0; i < 40; i++) {
-    sum += model->freq[i];
-    model->freq[i] = 1;
-    model->a[i + 1] = model->a[i + 1] + ((sum - model->a[i + 1]) >> 1);
+  for i in 0..40 {
+    sum += model.freq[i];
+    model.freq[i] = 1;
+    model.a[i + 1] = model.a[i + 1] + ((sum - model.a[i + 1]) >> 1);
   }
 
-  for (i = 0, p = model->lookup; i < 40; i++) {
-    p_end = &model->lookup[(model->a[i + 1] - 1) >> 9];
-    do {
+  let p = model.lookup;
+  for i in 0..40 {
+    p_end = &model.lookup[(model.a[i + 1] - 1) >> 9];
+    loop {
       p[0] = p[1] = p[2] = p[3] = i;
       p += 4;
-    } while (p <= p_end);
+      if(!(p <= p_end)) {break;}
+    } 
     p = p_end + 1;
   }
 }
 
-uint32 BitknitDistanceLsb_Lookup(BitknitDistanceLsb *model, uint32 *bits) {
-  uint32 masked = *bits & 0x7FFF;
-  size_t sym = model->lookup[masked >> 9];
-  sym += masked > model->a[sym + 1];
-  while (masked >= model->a[sym + 1])
+fn BitknitDistanceLsb_Lookup(model: &BitknitDistanceLsb, bits: &u32) -> u32 {
+  let masked: u32  = *bits & 0x7FFF;
+  let sym: usize  = model.lookup[masked >> 9];
+  sym += masked > model.a[sym + 1];
+  loop {
     sym += 1;
-  *bits = masked + (*bits >> 15) * (model->a[sym + 1] - model->a[sym]) - model->a[sym];
-  model->freq[sym] += 31;
-  if (--model->adapt_interval == 0)
+    if(!(masked >= model.a[sym + 1])) {break;}
+  }
+    
+  *bits = masked + (*bits >> 15) * (model.a[sym + 1] - model.a[sym]) - model.a[sym];
+  model.freq[sym] += 31;
+  if (--model.adapt_interval == 0){
     BitknitDistanceLsb_Adaptive(model, sym);
+  }
   return sym;
 }
 
 
-void BitknitDistanceBits_Adaptive(BitknitDistanceBits *model, uint32 sym) {
-  size_t i;
-  uint32 sum;
-  uint16 *p, *p_end;
+fn BitknitDistanceBits_Adaptive(model: &BitknitDistanceBits, sym:u32 ) {
+  let i: usize;
+  let sum: u32 ;
+  let p: &u16;
+  let p_end: &u16;
 
-  model->adapt_interval = 1024;
-  model->freq[sym] += 1004;
+  model.adapt_interval = 1024;
+  model.freq[sym] += 1004;
 
   sum = 0;
-  for (i = 0; i < 21; i++) {
-    sum += model->freq[i];
-    model->freq[i] = 1;
-    model->a[i + 1] = model->a[i + 1] + ((sum - model->a[i + 1]) >> 1);
+  for i in 0..21 {
+    sum += model.freq[i];
+    model.freq[i] = 1;
+    model.a[i + 1] = model.a[i + 1] + ((sum - model.a[i + 1]) >> 1);
   }
-
-  for (i = 0, p = model->lookup; i < 21; i++) {
-    p_end = &model->lookup[(model->a[i + 1] - 1) >> 9];
-    do {
+  let p = model.lookup;
+  for i in 0..21 {
+    p_end = &model.lookup[(model.a[i + 1] - 1) >> 9];
+    loop {
       p[0] = p[1] = p[2] = p[3] = i;
       p += 4;
-    } while (p <= p_end);
+      if(p<=p_end) {
+        break;
+      }
+    }
     p = p_end + 1;
   }
 }
 
-uint32 BitknitDistanceBits_Lookup(BitknitDistanceBits *model, uint32 *bits) {
-  uint32 masked = *bits & 0x7FFF;
-  size_t sym = model->lookup[masked >> 9];
-  sym += masked > model->a[sym + 1];
-  while (masked >= model->a[sym + 1])
-    sym += 1;
-  *bits = masked + (*bits >> 15) * (model->a[sym + 1] - model->a[sym]) - model->a[sym];
-  model->freq[sym] += 31;
-  if (--model->adapt_interval == 0)
-    BitknitDistanceBits_Adaptive(model, sym);
+fn BitknitDistanceBits_Lookup(model: &BitknitDistanceBits, bits: &u32) -> u32 {
+  let masked: u32 = *bits & 0x7FFF;
+  let sym: usize = model.lookup[masked >> 9];
+  sym += masked > model.a[sym + 1];
+  
+  while (masked >= model.a[sym + 1]){
+    sym += 1;}
+  *bits = masked + (*bits >> 15) * (model.a[sym + 1] - model.a[sym]) - model.a[sym];
+  model.freq[sym] += 31;
+  if (--model.adapt_interval == 0){
+    BitknitDistanceBits_Adaptive(model, sym);}
   return sym;
 }
 
-
-#define RENORMALIZE() { if (bits < 0x10000) bits = (bits << 16) | *(uint16*)src, src += 2; bitst = bits; bits = bits2; bits2 = bitst; }
-
-
-static void BitknitCopyLongDist(byte *dst, size_t dist, size_t length) {
-  const byte *src = dst - dist;
-  ((uint64*)dst)[0] = ((uint64*)src)[0];
-  ((uint64*)dst)[1] = ((uint64*)src)[1];
+fn BitknitCopyLongDist(dst: &u8, dist: usize, length: usize) {
+  const src: &u8 = dst - dist;
+  dst[0] = src[0];
+  dst[1] = src[1];
   if (length > 16) {
-    do {
-      ((uint64*)dst)[2] = ((uint64*)src)[2];
+    loop {
+      dst[2] = src[2];
       dst += 8;
       src += 8;
       length -= 8;
-    } while (length > 16);
+      if(length > 16) {
+        break
+      }
+    }
   }
 }
 
-static void BitknitCopyShortDist(byte *dst, size_t dist, size_t length) {
-  const byte *src = dst - dist;
+fn BitknitCopyShortDist(dst: u8, dist: usize, length: usize) {
+  const src: &u8 = dst - dist;
   if (dist >= 4) {
-    ((uint32*)dst)[0] = ((uint32*)src)[0];
-    ((uint32*)dst)[1] = ((uint32*)src)[1];
-    ((uint32*)dst)[2] = ((uint32*)src)[2];
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
     if (length > 12) {
-      ((uint32*)dst)[3] = ((uint32*)src)[3];
+      dst[3] = src[3];
       if (length > 16) {
-        do {
-          ((uint32*)dst)[4] = ((uint32*)src)[4];
+        loop {
+          dst[4] = src[4];
           length -= 4;
           dst += 4;
           src += 4;
-        } while (length > 16);
+          if(length > 16) {
+            break;
+          }
+        }
       }
     }
   } else if (dist == 1) {
     memset(dst, *src, length);
   } else {
-    ((byte*)dst)[0] = ((byte*)src)[0];
-    ((byte*)dst)[1] = ((byte*)src)[1];
-    ((byte*)dst)[2] = ((byte*)src)[2];
-    ((byte*)dst)[3] = ((byte*)src)[3];
-    ((byte*)dst)[4] = ((byte*)src)[4];
-    ((byte*)dst)[5] = ((byte*)src)[5];
-    ((byte*)dst)[6] = ((byte*)src)[6];
-    ((byte*)dst)[7] = ((byte*)src)[7];
-    ((byte*)dst)[8] = ((byte*)src)[8];
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+    dst[6] = src[6];
+    dst[7] = src[7];
+    dst[8] = src[8];
     while (length > 9) {
-      ((byte*)dst)[9] = ((byte*)src)[9];
+      dst[9] = src[9];
       dst += 1;
       src += 1;
       length -= 1;
@@ -315,43 +336,64 @@ static void BitknitCopyShortDist(byte *dst, size_t dist, size_t length) {
   }
 }
 
+fn RENORMALIZE(bits: u32, bits2: u32, bitst: u32, src: u8) {
+  if bits < 0x100000 {
+    bits = (bits << 16) | src;
+    src += 2;
+  }
+  bitst = bits;
+  bits = bits2;
+  bits2 = bitst;
+}
 
-size_t Bitknit_Decode(const byte *src, const byte *src_end, byte *dst, byte *dst_end, byte *dst_start, BitknitState *bk) {
-  const byte *src_in = src;
+fn Bitknit_Decode(src: &u8, src_end: &u8, dst: &u8, dst_end: &u8, dst_start: &u8, bk: &BitknitState) -> usize{
+  const src_in: &u8 = src;
   BitknitLiteral *litmodel[4];
   BitknitDistanceLsb *distancelsb[4];
-  size_t i;
-  intptr_t last_match_negative;
-  uint32 bits, bits2, bitst;
-  uint32 v, a, n;
-  uint32 copy_length;
-  uint32 recent_dist_mask;
-  uint32 match_dist;
+  let i: usize;
+  let last_match_negative: i32;
+  let bits: u32;
+  let bits2: u32;
+  let bitst: u32;
+  let v: u32;
+  let a: u32;
+  let n: u32;
+  let copy_length: u32;
+  let recent_dist_mask: u32;
+  let match_dist: u32;
 
-  for (i = 0; i < 4; i++)
-    litmodel[i] = &bk->literals[(i - (intptr_t)dst_start) & 3];
+  for i in 0..4 {
+    litmodel[i] = &bk.literals[(i - dst_start) & 3];
+}
+for i in 0..4 {
+    distancelsb[i] = &bk.distance_lsb[(i - dst_start) & 3];
+}
 
-  for (i = 0; i < 4; i++)
-    distancelsb[i] = &bk->distance_lsb[(i - (intptr_t)dst_start) & 3];
-
-
-  recent_dist_mask = bk->recent_dist_mask;
+  recent_dist_mask = bk.recent_dist_mask;
   bits = 0x10000;
   bits2 = 0x10000;
-  last_match_negative = -(intptr_t)bk->last_match_dist;
+  last_match_negative = - bk.last_match_dist;
 
-  v = *(uint32*)src, src += 4;
-  if (v < 0x10000)
+  v = &src;
+  src += 4;
+  
+  if (v < 0x10000){
     return 0;
+  }
 
   a = v >> 4;
   n = v & 0xF;
-  if (a < 0x10000)
-    a = (a << 16) | *(uint16*)src, src += 2;
+  if (a < 0x10000){
+    a = (a << 16) | &src;
+     src += 2;
+    }
   bits = a >> n;
-  if (bits < 0x10000)
-    bits = (bits << 16) | *(uint16*)src, src += 2;
-  a = (a << 16) | *(uint16*)src, src += 2;
+  if (bits < 0x10000){
+    bits = (bits << 16) | &src;
+     src += 2;
+    }
+  a = (a << 16) | &src; 
+  src += 2;
   
   bits2 = (1 << (n + 16)) | (a & ((1 << (n + 16)) - 1));
   
@@ -393,7 +435,7 @@ size_t Bitknit_Decode(const byte *src, const byte *src_end, byte *dst, byte *dst
     RENORMALIZE();
 
     if (sym >= 8) {
-      uint32 nb = BitknitDistanceBits_Lookup(&bk->distance_bits, &bits);
+      uint32 nb = BitknitDistanceBits_Lookup(&bk.distance_bits, &bits);
       RENORMALIZE();
 
       match_dist = bits & ((1 << (nb & 0xF)) - 1);
@@ -403,13 +445,13 @@ size_t Bitknit_Decode(const byte *src, const byte *src_end, byte *dst, byte *dst
         match_dist = (match_dist << 16) | *(uint16*)src, src += 2;
       match_dist = (32 << nb) + (match_dist << 5) + sym - 39;
 
-      bk->recent_dist[(recent_dist_mask >> 21) & 7] = bk->recent_dist[(recent_dist_mask >> 18) & 7];
-      bk->recent_dist[(recent_dist_mask >> 18) & 7] = match_dist;
+      bk.recent_dist[(recent_dist_mask >> 21) & 7] = bk.recent_dist[(recent_dist_mask >> 18) & 7];
+      bk.recent_dist[(recent_dist_mask >> 18) & 7] = match_dist;
 
     } else {
       size_t idx = (recent_dist_mask >> (3 * sym)) & 7;
       uint32 mask = ~7 << (3 * sym);
-      match_dist = bk->recent_dist[idx];
+      match_dist = bk.recent_dist[idx];
       recent_dist_mask = (recent_dist_mask & mask) | (idx + 8 * recent_dist_mask) & ~mask;
     }
     
@@ -425,8 +467,8 @@ size_t Bitknit_Decode(const byte *src, const byte *src_end, byte *dst, byte *dst
   }
   *(uint32*)dst = (uint16)bits | bits2 << 16;
 
-  bk->last_match_dist = -last_match_negative;
-  bk->recent_dist_mask = recent_dist_mask;
+  bk.last_match_dist = -last_match_negative;
+  bk.recent_dist_mask = recent_dist_mask;
   return src - src_in;
 }
 }

@@ -42,11 +42,12 @@
         </div>
 
         <div class="flex gap-2">
+          <FortniteTrackerLink searchQuery={name} events>🏆</FortniteTrackerLink>  
           {#if $recognizedPlayers.get(id) > 1 && !isFavourite}
-            <div>{$recognizedPlayers.get(id)} views</div>
-            <div>|</div>
+          {$recognizedPlayers.get(id)} views
+            |
           {/if}
-          <div>{killer[1]} kills</div>
+          {killer[1]} kills
         </div>
       </div>
     {/if}
