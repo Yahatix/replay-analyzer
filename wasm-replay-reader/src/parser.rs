@@ -56,6 +56,7 @@ pub struct Header {
     pub level_names_and_times: Vec<(String, u32)>,
     pub flags: u32,
     pub game_specific_data: Vec<String>,
+    pub platform: String,
 }
 
 #[derive(Serialize)]
@@ -94,7 +95,6 @@ pub struct MatchStats {
     pub materials_used: u32,
     pub total_traveled: u32,
 }
-
 impl Parser {
     pub fn new(path: Vec<u8>) -> Self {
         let reader = Reader::new(path.to_vec());
@@ -136,11 +136,9 @@ impl Parser {
         let mut is_encrypted = false;
         if file_version >= 6 {
             is_encrypted = self.reader.read_bool();
-            if is_encrypted {
-                let key_length = self.reader.read_u32();
-                self.reader.encryption_key =
-                    Some(self.reader.read_bytes(&(key_length as usize)).to_vec());
-            }
+            let key_length = self.reader.read_u32();
+            self.reader.encryption_key =
+                Some(self.reader.read_bytes(&(key_length as usize)).to_vec());
         }
 
         self.meta = Some(Meta {
@@ -158,28 +156,15 @@ impl Parser {
     }
 
     pub fn parse_chunks(&mut self) {
-        while self.header.is_none() && self.reader.buffer.len() > self.reader.offset {
-            let chunk_type = self.reader.read_u32();
-            let chunk_size = self.reader.read_i32();
-            let start_offset = self.reader.offset;
-
-            if chunk_type == 0 {
-                self.header = Some(self.parse_header());
-                self.reader.offset = start_offset + chunk_size as usize;
-            }
-        }
-
-        if self.header.is_none() {
-            panic!("Header not found in replay chunks");
-        }
-
         while self.reader.buffer.len() > self.reader.offset {
             let chunk_type = self.reader.read_u32();
             let chunk_size = self.reader.read_i32();
             let start_offset = self.reader.offset;
 
             match chunk_type {
-                0 => { /* Header, parsed above */ }
+                0 => { 
+                    self.header = Some(self.parse_header());
+                 }
                 1 => { /* Replay Data */ }
                 2 => { /* Checkpoint */ }
                 3 => {
@@ -193,48 +178,72 @@ impl Parser {
     }
 
     pub fn parse_header(&mut self) -> Header {
-        let magic = self.reader.read_u32();
-        let network_version = self.reader.read_u32();
-        let network_checksum = self.reader.read_u32();
-        let engine_network_version = self.reader.read_u32();
-        let game_network_protocol = self.reader.read_u32();
+        let mut result: Header = Header {
+            magic: 0,
+            network_version: 0,
+            network_checksum: 0,
+            engine_network_version: 0,
+            game_network_protocol: 0,
+            id: Some(String::from("")),
+            version: GameVersion { 
+                branch: String::from(""), 
+                patch: 0, 
+                changelist: 0, 
+                major: 0, 
+                minor: 0 
+            },
+            level_names_and_times: Vec::from([]),
+            flags: 0,
+            game_specific_data: Vec::from([]),
+            platform: String::from("")
+        };
 
-        let mut id: Option<String> = None;
-        if network_version > 12 {
-            id = Some(self.reader.read_id());
+        result.magic = self.reader.read_u32();
+        self.reader.offset = 744;
+        result.network_version = self.reader.read_u32();
+        
+        result.network_checksum = self.reader.read_u32();
+        result.engine_network_version = self.reader.read_u32();
+        result.game_network_protocol = self.reader.read_u32();
+
+
+        if result.network_version >= 12 {
+            result.id = Some(self.reader.read_id());
         }
 
-        self.reader.skip(&4);
-        let patch = self.reader.read_u16();
-        let changelist = self.reader.read_u32();
-        let branch = self.reader.read_string();
-        let level_names_and_times = self.reader.read_string_u32_tuple_vec();
-        let flags = self.reader.read_u32();
-        let game_specific_data = self.reader.read_string_vec();
+        if result.network_version >= 11 {
+            self.reader.skip(&4);
+            result.version.patch = self.reader.read_u16();
+            result.version.changelist = self.reader.read_u32();
+            result.version.branch = self.reader.read_string();
+            let mut iter = result
+                .version
+                .branch
+                .trim_start_matches("++Fortnite+Release-")
+                .split('.');
 
-        let mut iter = branch.trim_start_matches("++Fortnite+Release-").split('.');
+            result.version.major = iter.next().unwrap().parse().unwrap();
+            result.version.minor = iter.next().unwrap().parse().unwrap();
+        } else {
+            result.version.changelist = self.reader.read_u32();
+        }
 
-        let major: u32 = iter.next().unwrap().parse().unwrap();
-        let minor: u32 = iter.next().unwrap().parse().unwrap();
+        if result.network_version >= 6 {
+            result.level_names_and_times = self.reader.read_string_u32_tuple_vec();
+        }
+        if result.network_version >= 9 {
+            result.flags = self.reader.read_u32();
+        }
 
-        return Header {
-            magic,
-            network_version,
-            network_checksum,
-            engine_network_version,
-            game_network_protocol,
-            id,
-            version: GameVersion {
-                branch: (*branch).to_string(),
-                patch,
-                changelist,
-                major,
-                minor,
-            },
-            level_names_and_times,
-            flags,
-            game_specific_data,
-        };
+        result.game_specific_data = self.reader.read_string_vec();
+
+        if result.network_version >= 17 {
+            self.reader.skip(&16);
+            result.platform = self.reader.read_string();
+            self.reader.skip(&2);
+        }
+
+        return result;
     }
 
     pub fn parse_event(&mut self) {

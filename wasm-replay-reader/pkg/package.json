@@ -3,11 +3,19 @@
   "collaborators": [
     "Tim Pflaum <tim@familie-pflaum.de>"
   ],
+  "description": "",
   "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
   "files": [
     "wasm_replay_reader_bg.wasm",
     "wasm_replay_reader.js",
-    "wasm_replay_reader.d.ts"
+    "wasm_replay_reader.d.ts",
+    "LICENSE_APACHE",
+    "LICENSE_MIT"
   ],
   "module": "wasm_replay_reader.js",
   "types": "wasm_replay_reader.d.ts",

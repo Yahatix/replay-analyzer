@@ -23,26 +23,26 @@
 <div class="flex flex-col gap-6">
   <section class="text-center">
     <h2 class="text-xl font-bold">Match stats:</h2>
-    <p>Accuracy: {Math.round(replay.match_stats.accuracy * 1000) / 10}%</p>
-    <p>Assists: {replay.match_stats.assists}</p>
-    <p>Eliminations: {replay.match_stats.eliminations}</p>
-    <p>WeaponDamage: {replay.match_stats.weapon_damage}</p>
-    <p>OtherDamage: {replay.match_stats.other_damage}</p>
-    <p>Revives: {replay.match_stats.revives}</p>
-    <p>DamageTaken: {replay.match_stats.damage_taken}</p>
-    <p>DamageToStructures: {replay.match_stats.damage_to_structures}</p>
-    <p>MaterialsGathered: {replay.match_stats.materials_gathered}</p>
-    <p>MaterialsUsed: {replay.match_stats.materials_used}</p>
+    <p>Accuracy: {Math.round(replay.match_stats?.accuracy * 1000) / 10}%</p>
+    <p>Assists: {replay.match_stats?.assists}</p>
+    <p>Eliminations: {replay.match_stats?.eliminations}</p>
+    <p>WeaponDamage: {replay.match_stats?.weapon_damage}</p>
+    <p>OtherDamage: {replay.match_stats?.other_damage}</p>
+    <p>Revives: {replay.match_stats?.revives}</p>
+    <p>DamageTaken: {replay.match_stats?.damage_taken}</p>
+    <p>DamageToStructures: {replay.match_stats?.damage_to_structures}</p>
+    <p>MaterialsGathered: {replay.match_stats?.materials_gathered}</p>
+    <p>MaterialsUsed: {replay.match_stats?.materials_used}</p>
   </section>
 
   <section class="text-center">
     <h2 class="text-xl font-bold">Match stats:</h2>
-    <p>Total players: {replay.team_match_stats.total_players}</p>
-    <p>Position: {replay.team_match_stats.position}</p>
+    <p>Total players: {replay.team_match_stats?.total_players}</p>
+    <p>Position: {replay.team_match_stats?.position}</p>
     <p>
       Players left: {Math.max(
         0,
-        replay.team_match_stats.total_players -
+        replay.team_match_stats?.total_players -
           replay.eliminations.filter((e) => !e.knocked).length
       )}
     </p>
@@ -58,7 +58,7 @@
     <h2 class="text-xl text-center mb-2 font-bold">Killfeed:</h2>
     {#if replay}
       <div class="flex flex-col gap-2 text-center self-center w-4/5">
-        {#each finishes as elim (`${elim.eliminator.id}${elim.timestamp}${elim.eliminated.id}`)}
+        {#each finishes as elim}
           <div class="flex justify-between h-10">
             <div
               class="w-2/5 text-white font-bold p-2 flex justify-between"

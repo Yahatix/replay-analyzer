@@ -3,32 +3,34 @@ name = "wasm-replay-reader"
 version = "0.1.0"
 authors = ["Tim Pflaum <tim@familie-pflaum.de>"]
 edition = "2021"
+description = ""
+repository = ""
+license = "MIT"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [features]
-default = ["wee_alloc"]
+default = ["console_error_panic_hook", "wee_alloc"]
 
 [dependencies]
 wasm-bindgen = { version = "0.2.79", features = ["serde-serialize"] }
 js-sys = "0.3.56"
+web-sys = {version = "0.3.58", features = ["console"]}
 aes-soft = "0.6.4"
 block-modes = "0.7.0"
 byteorder = "1.4.3"
 lazy_static = "1.4.0"
-serde = { version = "1.0.136", features = ["derive"]}
+serde = { version = "1.0.137", features = ["derive"]}
 wee_alloc = { version = "0.4.5", optional = true }
+console_error_panic_hook = {version="0.1.7", optional=true}
 
 [build-dependencies]
-bindgen = "0.59.2"
-
-[dev-dependencies]
-wasm-bindgen-test = "0.3.29"
+bindgen = "0.60.1"
 
 [profile.release]
 # Tell `rustc` to optimize for small code size.
-opt-level = "3"
+opt-level = 's'
 lto = true
 codegen-units = 1
 strip = true

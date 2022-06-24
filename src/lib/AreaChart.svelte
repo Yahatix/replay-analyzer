@@ -12,9 +12,9 @@
     finishes.length / 4 + finishes.length / 2,
     finishes.length,
   ];
-  const lastFinish = finishes[finishes.length - 1].timestamp;
+  const lastFinish = finishes[finishes.length - 1]?.timestamp;
   const xTicks = [
-    finishes[0].timestamp,
+    finishes[0]?.timestamp,
     lastFinish / 4,
     lastFinish / 2,
     lastFinish / 4 + lastFinish / 2,
@@ -34,8 +34,8 @@
     .domain([Math.min.apply(null, yTicks), Math.max.apply(null, yTicks)])
     .range([height - padding.bottom, padding.top]);
 
-  $: minX = points[0].x;
-  $: maxX = points[points.length - 1].x;
+  $: minX = points[0]?.x;
+  $: maxX = points[points.length - 1]?.x;
   $: path = `M${points.map((p) => `${xScale(p.x)},${yScale(p.y)}`).join("L")}`;
 </script>
 
