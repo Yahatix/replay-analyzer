@@ -1,7 +1,7 @@
 use crate::reader::Reader;
 use serde::Serialize;
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct Parser {
     #[serde(skip_serializing)]
     pub reader: Reader,
@@ -12,7 +12,7 @@ pub struct Parser {
     pub eliminations: Vec<Elimination>,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct ParserResult {
     pub meta: Option<Meta>,
     pub header: Option<Header>,
@@ -21,7 +21,7 @@ pub struct ParserResult {
     pub eliminations: Vec<Elimination>,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct Meta {
     pub magic: u32,
     pub file_version: u32,
@@ -35,7 +35,7 @@ pub struct Meta {
     pub is_encrypted: bool,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct GameVersion {
     pub branch: String,
     pub patch: u16,
@@ -44,7 +44,7 @@ pub struct GameVersion {
     pub minor: u32,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct Header {
     pub magic: u32,
     pub network_version: u32,
@@ -57,16 +57,19 @@ pub struct Header {
     pub flags: u32,
     pub game_specific_data: Vec<String>,
     pub platform: String,
+    pub file_version_ue4: u32,
+    pub file_version_ue5: u32,
+    pub package_version_licensee_ue: u32,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct Player {
     pub id: String,
     pub name: String,
     pub is_bot: bool,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct Elimination {
     pub eliminated: Player,
     pub eliminator: Player,
@@ -75,13 +78,13 @@ pub struct Elimination {
     pub timestamp: u32,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct TeamMatchStats {
     pub position: u32,
     pub total_players: u32,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 pub struct MatchStats {
     pub accuracy: f32,
     pub assists: u32,
@@ -162,9 +165,9 @@ impl Parser {
             let start_offset = self.reader.offset;
 
             match chunk_type {
-                0 => { 
+                0 => {
                     self.header = Some(self.parse_header());
-                 }
+                }
                 1 => { /* Replay Data */ }
                 2 => { /* Checkpoint */ }
                 3 => {
@@ -185,63 +188,57 @@ impl Parser {
             engine_network_version: 0,
             game_network_protocol: 0,
             id: Some(String::from("")),
-            version: GameVersion { 
-                branch: String::from(""), 
-                patch: 0, 
-                changelist: 0, 
-                major: 0, 
-                minor: 0 
+            version: GameVersion {
+                branch: String::from(""),
+                patch: 0,
+                changelist: 0,
+                major: 0,
+                minor: 0,
             },
+            file_version_ue4: 0,
+            file_version_ue5: 0,
+            package_version_licensee_ue: 0,
             level_names_and_times: Vec::from([]),
             flags: 0,
             game_specific_data: Vec::from([]),
-            platform: String::from("")
+            platform: String::from(""),
         };
 
         result.magic = self.reader.read_u32();
         self.reader.offset = 744;
         result.network_version = self.reader.read_u32();
-        
+
         result.network_checksum = self.reader.read_u32();
         result.engine_network_version = self.reader.read_u32();
         result.game_network_protocol = self.reader.read_u32();
 
-
-        if result.network_version >= 12 {
+        if result.network_version > 12 {
             result.id = Some(self.reader.read_id());
         }
 
-        if result.network_version >= 11 {
-            self.reader.skip(&4);
-            result.version.patch = self.reader.read_u16();
-            result.version.changelist = self.reader.read_u32();
-            result.version.branch = self.reader.read_string();
-            let mut iter = result
-                .version
-                .branch
-                .trim_start_matches("++Fortnite+Release-")
-                .split('.');
+        self.reader.skip(&4);
+        result.version.patch = self.reader.read_u16();
+        result.version.changelist = self.reader.read_u32();
+        result.version.branch = self.reader.read_string();
 
-            result.version.major = iter.next().unwrap().parse().unwrap();
-            result.version.minor = iter.next().unwrap().parse().unwrap();
-        } else {
-            result.version.changelist = self.reader.read_u32();
+        let mut iter = result
+            .version
+            .branch
+            .trim_start_matches("++Fortnite+Release-")
+            .split('.');
+
+        result.version.major = iter.next().unwrap().parse().unwrap();
+        result.version.minor = iter.next().unwrap().parse().unwrap();
+
+        if result.network_version >= 18 {
+            result.file_version_ue4 = self.reader.read_u32();
+            result.file_version_ue5 = self.reader.read_u32();
+            result.package_version_licensee_ue = self.reader.read_u32();
         }
 
-        if result.network_version >= 6 {
-            result.level_names_and_times = self.reader.read_string_u32_tuple_vec();
-        }
-        if result.network_version >= 9 {
-            result.flags = self.reader.read_u32();
-        }
-
+        result.level_names_and_times = self.reader.read_string_u32_tuple_vec();
+        result.flags = self.reader.read_u32();
         result.game_specific_data = self.reader.read_string_vec();
-
-        if result.network_version >= 17 {
-            self.reader.skip(&16);
-            result.platform = self.reader.read_string();
-            self.reader.skip(&2);
-        }
 
         return result;
     }
@@ -251,7 +248,7 @@ impl Parser {
         let group = self.reader.read_string();
         let metadata = self.reader.read_string();
         let start_time = self.reader.read_u32();
-        self.reader.skip(&4);
+        self.reader.read_u32();
         let length = self.reader.read_u32();
 
         let encrypted_buffer = self.reader.read_bytes(&(length as usize)).to_vec();
@@ -272,41 +269,72 @@ impl Parser {
         let header = &self.header.as_ref().unwrap();
 
         #[allow(unused_assignments)]
-        let mut eliminated = None;
+        let mut eliminated = Player {
+            id: "".to_string(),
+            name: "".to_string(),
+            is_bot: false,
+        };
         #[allow(unused_assignments)]
-        let mut eliminator = None;
+        let mut eliminator = Player {
+            id: "".to_string(),
+            name: "".to_string(),
+            is_bot: false,
+        };
 
-        if header.engine_network_version >= 11 && header.version.major >= 9 {
-            data.skip(&85);
-            eliminated = Some(self.parse_player(data));
-            eliminator = Some(self.parse_player(data));
-        } else {
-            if header.version.major <= 4 && header.version.minor < 2 {
-                data.skip(&12);
-            } else if header.version.major == 4 && header.version.minor <= 2 {
-                data.skip(&40);
+        let version = self.reader.read_u32();
+        if version >= 3 {
+            if version >= 6 {
+                if header.engine_network_version < 23 {
+                    self.reader.read_vec_4f();
+                    self.reader.read_vec_3f();
+                    self.reader.read_vec_3f();
+                } else {
+                    self.reader.read_vec_4d();
+                    self.reader.read_vec_3d();
+                    self.reader.read_vec_3d();
+                }
+            }
+            if header.engine_network_version < 23 {
+                self.reader.read_vec_4f();
+                self.reader.read_vec_3f();
+                self.reader.read_vec_3f();
             } else {
-                data.skip(&45);
+                self.reader.read_vec_4d();
+                self.reader.read_vec_3d();
+                self.reader.read_vec_3d();
             }
 
-            eliminated = Some(Player {
-                name: String::from(""),
-                id: data.read_string(),
-                is_bot: false,
-            });
-            eliminator = Some(Player {
-                name: String::from(""),
-                id: data.read_string(),
-                is_bot: false,
-            });
+            if header.version.major >= 9 {
+                eliminated = self.parse_player(data);
+                eliminator = self.parse_player(data);
+            } else {
+                eliminated = Player {
+                    name: self.reader.read_string(),
+                    is_bot: false,
+                    id: "".to_string(),
+                };
+                eliminator = Player {
+                    name: self.reader.read_string(),
+                    is_bot: false,
+                    id: "".to_string(),
+                }
+            }
+        } else {
+            if header.version.major <= 4 && header.version.minor < 2 {
+                self.reader.skip(&8)
+            } else if header.version.major == 4 && header.version.minor <= 2 {
+                self.reader.skip(&36)
+            } else {
+                self.reader.skip(&41)
+            }
         }
 
         let gun_type = data.read_byte();
         let knocked = data.read_bool();
 
         self.eliminations.push(Elimination {
-            eliminated: eliminated.unwrap(),
-            eliminator: eliminator.unwrap(),
+            eliminated: eliminated,
+            eliminator: eliminator,
             gun_type: format!("{:02X?}", gun_type),
             knocked,
             timestamp,
@@ -315,26 +343,21 @@ impl Parser {
 
     pub fn parse_player(&mut self, data: &mut Reader) -> Player {
         let player_type = data.read_byte();
-        return match player_type {
-            3 => Player {
-                name: String::from("Bot"),
-                id: String::from(""),
-                is_bot: true,
-            },
-            16 => Player {
-                name: data.read_string(),
-                id: String::from(""),
-                is_bot: true,
-            },
-            _ => {
-                data.skip(&1);
-                Player {
-                    name: String::from(""),
-                    id: data.read_id(),
-                    is_bot: false,
-                }
-            }
+        let mut player = Player {
+            name: String::from(""),
+            id: String::from(""),
+            is_bot: false,
         };
+        
+        if player_type == 3 {
+            player.is_bot = true
+        } else if player_type == 10 {
+            player.name = data.read_string();
+            player.id = data.read_id()
+        } else {
+            player.id = data.read_id()
+        }
+        player
     }
 
     pub fn parse_team_match_stats(&mut self, data: &mut Reader) -> TeamMatchStats {

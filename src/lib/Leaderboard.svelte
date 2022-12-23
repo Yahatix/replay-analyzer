@@ -1,5 +1,5 @@
 <script lang="ts">
-	import FortniteTrackerLink from './FortniteTrackerLink.svelte';
+  import FortniteTrackerLink from "./FortniteTrackerLink.svelte";
   import type { ReplayElimination } from "./types";
   import { favourites } from "$lib/stores/favourites";
   import { recognizedPlayers } from "$lib/stores/analyzedGames";
@@ -38,14 +38,13 @@
       >
         <div class="flex gap-2">
           <div>{index + 1}.</div>
-          <FortniteTrackerLink searchQuery={id} searchById={true}>{name}</FortniteTrackerLink>
+          <FortniteTrackerLink searchQuery={id} searchById={true}>{name||id}</FortniteTrackerLink>
         </div>
 
         <div class="flex gap-2">
-          <FortniteTrackerLink searchQuery={name} events>🏆</FortniteTrackerLink>  
-          {#if $recognizedPlayers.get(id) > 1 && !isFavourite}
-          {$recognizedPlayers.get(id)} views
-            |
+          <FortniteTrackerLink searchQuery={name} events>🏆</FortniteTrackerLink>
+          {#if ($recognizedPlayers.get(id) || 0) > 1 && !isFavourite}
+            {$recognizedPlayers.get(id)} views |
           {/if}
           {killer[1]} kills
         </div>

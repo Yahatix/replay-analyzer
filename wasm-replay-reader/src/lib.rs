@@ -22,10 +22,24 @@ pub fn parse(arr: &Uint8Array) -> JsValue {
     return JsValue::from_serde(&psr).unwrap();
 }
 
-// #[cfg(test)]
-// mod tests {
-//     #[test]
-//     fn blub() {
-//         Kraken_Decompress();
-//     }
-// }
+#[cfg(test)]
+mod tests {
+
+    use crate::parser::Parser;
+    use std::fs;
+    #[test]
+    fn test1() {
+        let file_contents =
+            fs::read("./replayFiles/Replay.replay").unwrap();
+        let mut psr = Parser::new(file_contents);
+        psr.parse();
+    }
+
+    #[test]
+    fn test2() {
+        let file_contents =
+            fs::read("./replayFiles/Replay2.replay").unwrap();
+        let mut psr = Parser::new(file_contents);
+        psr.parse();
+    }
+}

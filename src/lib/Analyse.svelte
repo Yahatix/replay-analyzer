@@ -2,7 +2,7 @@
   import Leaderboard from "./Leaderboard.svelte";
   import type { ReplayFile, ReplayPlayer } from "$lib/types";
 
-  import { browser } from "$app/env";
+  import { browser } from "$app/environment";
 
   import AreaChart from "./AreaChart.svelte";
   import { favourites } from "$lib/stores/favourites";
@@ -70,7 +70,7 @@
               class:bg-gray-500={elim.eliminator.is_bot}
             >
               <FortniteTrackerLink searchQuery={elim.eliminator.name}>
-                {elim.eliminator.name}
+                {elim.eliminator.name || elim.eliminator.id}
                 {#if elim.eliminator.is_bot}(NPC){/if}
               </FortniteTrackerLink>
               {#if !elim.eliminator.is_bot}
@@ -88,7 +88,7 @@
               class:bg-gray-500={elim.eliminated.is_bot}
             >
               <FortniteTrackerLink searchQuery={elim.eliminated.name}>
-                {elim.eliminated.name}
+                {elim.eliminated.name  || elim.eliminated.id}
                 {#if elim.eliminated.is_bot}(NPC){/if}
               </FortniteTrackerLink>
               {#if !elim.eliminated.is_bot}

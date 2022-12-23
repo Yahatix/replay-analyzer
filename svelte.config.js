@@ -1,22 +1,12 @@
 import adapter from "@sveltejs/adapter-vercel";
-import preprocess from "svelte-preprocess";
-import wasmPack from "vite-plugin-wasm-pack"
+import { vitePreprocess } from "@sveltejs/kit/vite";
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-  preprocess: [
-    preprocess({
-      postcss: true,
-    }),
-  ],
+  preprocess: [vitePreprocess()],
 
   kit: {
     adapter: adapter(),
-    vite: {
-      plugins: [
-        wasmPack("./wasm-replay-reader"),
-      ],
-    }
   },
 };
 

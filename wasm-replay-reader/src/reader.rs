@@ -3,7 +3,7 @@ use block_modes::{block_padding::ZeroPadding, BlockMode, Ecb};
 use byteorder::{ByteOrder, LittleEndian};
 use serde::{Deserialize, Serialize};
 
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize, Debug)]
 pub struct Reader {
     pub buffer: Vec<u8>,
     pub offset: usize,
@@ -69,6 +69,12 @@ impl Reader {
 
     pub fn read_f32(&mut self) -> f32 {
         let num = LittleEndian::read_f32(&self.buffer[self.offset..self.offset + 8]);
+        self.skip(&4);
+        return num;
+    }
+
+    pub fn read_f64(&mut self) -> f64 {
+        let num = LittleEndian::read_f64(&self.buffer[self.offset..self.offset + 8]);
         self.skip(&4);
         return num;
     }
@@ -144,6 +150,32 @@ impl Reader {
         }
 
         return vec;
+    }
+
+    pub fn read_vec_3f(&mut self) {
+        self.read_f32();
+        self.read_f32();
+        self.read_f32();
+    }
+
+    pub fn read_vec_4f(&mut self) {
+        self.read_f32();
+        self.read_f32();
+        self.read_f32();
+        self.read_f32();
+    }
+
+    pub fn read_vec_3d(&mut self) {
+        self.read_f64();
+        self.read_f64();
+        self.read_f64();
+    }
+
+    pub fn read_vec_4d(&mut self) {
+        self.read_f64();
+        self.read_f64();
+        self.read_f64();
+        self.read_f64();
     }
 
     pub fn decrypt_buffer(&mut self, data: Vec<u8>) -> Self {

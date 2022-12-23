@@ -11,9 +11,6 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
   readonly memory: WebAssembly.Memory;
   readonly parse: (a: number) => number;
-  readonly __wbindgen_export_0: (a: number, b: number) => void;
-  readonly __wbindgen_export_1: (a: number) => number;
-  readonly __wbindgen_export_2: (a: number, b: number, c: number) => number;
 }
 
 /**
