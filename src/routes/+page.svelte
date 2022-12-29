@@ -49,7 +49,7 @@
       })
       .then(() => {
         if (!replayFile || !replay) return;
-        // $analyzedGames[replayFile.name] = replay;
+        $analyzedGames[replayFile.name] = replay;
         replay = { ...replay };
       });
   };
