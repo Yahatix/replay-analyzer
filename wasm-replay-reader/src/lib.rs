@@ -1,10 +1,10 @@
 mod parser;
 mod reader;
 
+extern crate console_error_panic_hook;
 use js_sys::Uint8Array;
+use std::panic;
 use wasm_bindgen::prelude::*;
-
-// include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 
 // When the `wee_alloc` feature is enabled, use `wee_alloc` as the global
 // allocator.
@@ -14,32 +14,13 @@ static ALLOC: wee_alloc::WeeAlloc = wee_alloc::WeeAlloc::INIT;
 
 #[allow(non_upper_case_globals, non_camel_case_types, non_snake_case)]
 #[wasm_bindgen]
-pub fn parse(arr: &Uint8Array) -> JsValue {
+pub fn parse(arr: &Uint8Array) -> Result<JsValue, JsValue> {
+    panic::set_hook(Box::new(console_error_panic_hook::hook));
+    console_log::init().expect("logger could not be initialized");
+
     let buffer = arr.to_vec();
     let mut psr = parser::Parser::new(buffer);
     psr.parse();
 
-    return JsValue::from_serde(&psr).unwrap();
-}
-
-#[cfg(test)]
-mod tests {
-
-    use crate::parser::Parser;
-    use std::fs;
-    #[test]
-    fn test1() {
-        let file_contents =
-            fs::read("./replayFiles/Replay.replay").unwrap();
-        let mut psr = Parser::new(file_contents);
-        psr.parse();
-    }
-
-    #[test]
-    fn test2() {
-        let file_contents =
-            fs::read("./replayFiles/Replay2.replay").unwrap();
-        let mut psr = Parser::new(file_contents);
-        psr.parse();
-    }
+    Ok(serde_wasm_bindgen::to_value(&psr)?)
 }
