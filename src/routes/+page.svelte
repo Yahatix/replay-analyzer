@@ -4,6 +4,7 @@
   import { analyzedGames } from "$lib/stores/analyzedGames";
   import init, { parse } from "wasm-replay-reader";
   import Analyse from "$lib/Analyse.svelte";
+  import {browser} from "$app/environment";
 
   let replayFiles: FileList;
   let replay: ReplayFile | undefined;
@@ -15,6 +16,7 @@
   });
 
   const handleSubmit = async () => {
+    if(!browser) return;
     replay = undefined;
     if (!replayFile) return;
     if ($analyzedGames[replayFile.name]) {
@@ -37,7 +39,7 @@
     })
       .then(async (res) => (await res.json()).accounts)
       .then((accounts) => {
-        accounts.forEach((a) => {
+        accounts.forEach((a: Record<string, any>) => {
           replay?.eliminations.forEach((e) => {
             if (e.eliminated.id === a.id) e.eliminated.name = a.displayName || a.externalAuths[0].externalDisplayName;
 
@@ -47,7 +49,7 @@
       })
       .then(() => {
         if (!replayFile || !replay) return;
-        $analyzedGames[replayFile.name] = replay;
+        // $analyzedGames[replayFile.name] = replay;
         replay = { ...replay };
       });
   };

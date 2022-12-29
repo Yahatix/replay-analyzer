@@ -1,4 +1,4 @@
-use crate::reader::Reader;
+use crate::reader::{Reader, Vec3d, Vec4d};
 use serde::Serialize;
 
 #[derive(Serialize, Debug)]
@@ -67,15 +67,48 @@ pub struct Player {
     pub id: String,
     pub name: String,
     pub is_bot: bool,
+    pub player_type: u8,
+    pub rotation: Vec4d,
+    pub location: Vec3d,
+    pub scale: Vec3d,
+}
+
+impl Player {
+    pub fn new() -> Player {
+        Player {
+            id: "".to_string(),
+            name: "".to_string(),
+            is_bot: false,
+            player_type: 0,
+            rotation: Vec4d {
+                x: 0.0,
+                y: 0.0,
+                z: 0.0,
+                w: 0.0,
+            },
+            location: Vec3d {
+                x: 0.0,
+                y: 0.0,
+                z: 0.0,
+            },
+            scale: Vec3d {
+                x: 0.0,
+                y: 0.0,
+                z: 0.0,
+            },
+        }
+    }
 }
 
 #[derive(Serialize, Debug)]
 pub struct Elimination {
+    pub id: String,
     pub eliminated: Player,
     pub eliminator: Player,
     pub gun_type: String,
     pub knocked: bool,
     pub timestamp: u32,
+    pub offset: usize,
 }
 
 #[derive(Serialize, Debug)]
@@ -98,18 +131,19 @@ pub struct MatchStats {
     pub materials_used: u32,
     pub total_traveled: u32,
 }
+
 impl Parser {
     pub fn new(path: Vec<u8>) -> Self {
         let reader = Reader::new(path.to_vec());
 
-        return Self {
+        Self {
             reader,
             meta: None,
             header: None,
             match_stats: None,
             team_match_stats: None,
             eliminations: vec![],
-        };
+        }
     }
 
     pub fn parse(&mut self) {
@@ -240,22 +274,22 @@ impl Parser {
         result.flags = self.reader.read_u32();
         result.game_specific_data = self.reader.read_string_vec();
 
-        return result;
+        result
     }
 
     pub fn parse_event(&mut self) {
-        self.reader.read_string();
+        let id = self.reader.read_string();
         let group = self.reader.read_string();
         let metadata = self.reader.read_string();
         let start_time = self.reader.read_u32();
-        self.reader.read_u32();
+        let _end_time = self.reader.read_u32();
         let length = self.reader.read_u32();
 
         let encrypted_buffer = self.reader.read_bytes(&(length as usize)).to_vec();
         let mut buffer_reader = self.reader.decrypt_buffer(encrypted_buffer);
 
         if group == "playerElim" {
-            self.parse_elimination(&mut buffer_reader, start_time);
+            self.parse_elimination(&mut buffer_reader, start_time, id);
         } else if metadata == "AthenaMatchStats" {
             self.match_stats = Some(self.parse_match_stats(&mut buffer_reader));
         } else if metadata == "AthenaMatchTeamStats" {
@@ -265,60 +299,33 @@ impl Parser {
         }
     }
 
-    pub fn parse_elimination(&mut self, data: &mut Reader, timestamp: u32) {
-        let header = &self.header.as_ref().unwrap();
+    pub fn parse_elimination(
+        &mut self,
+        data: &mut Reader,
+        timestamp: u32,
+        id: String,
+    ) {
+        let header = self.header.as_ref().expect("Header was not found");
+        let offset = self.reader.offset;
 
-        #[allow(unused_assignments)]
-        let mut eliminated = Player {
-            id: "".to_string(),
-            name: "".to_string(),
-            is_bot: false,
-        };
-        #[allow(unused_assignments)]
-        let mut eliminator = Player {
-            id: "".to_string(),
-            name: "".to_string(),
-            is_bot: false,
-        };
+        let mut eliminated = Player::new();
+        let mut eliminator = Player::new();
 
-        let version = self.reader.read_u32();
-        if version >= 3 {
-            if version >= 6 {
-                if header.engine_network_version < 23 {
-                    self.reader.read_vec_4f();
-                    self.reader.read_vec_3f();
-                    self.reader.read_vec_3f();
-                } else {
-                    self.reader.read_vec_4d();
-                    self.reader.read_vec_3d();
-                    self.reader.read_vec_3d();
-                }
-            }
-            if header.engine_network_version < 23 {
-                self.reader.read_vec_4f();
-                self.reader.read_vec_3f();
-                self.reader.read_vec_3f();
+        if header.engine_network_version >= 11 && header.version.major >= 9 {
+            if header.engine_network_version >= 23 {
+                eliminated.rotation = data.read_vec_4d();
+                eliminated.location = data.read_vec_3d();
+                eliminated.scale = data.read_vec_3d();
+
+                eliminator.rotation = data.read_vec_4d();
+                eliminator.location = data.read_vec_3d();
+                eliminator.scale = data.read_vec_3d();
+                data.skip(&5);
             } else {
-                self.reader.read_vec_4d();
-                self.reader.read_vec_3d();
-                self.reader.read_vec_3d();
+                data.skip(&85)
             }
-
-            if header.version.major >= 9 {
-                eliminated = self.parse_player(data);
-                eliminator = self.parse_player(data);
-            } else {
-                eliminated = Player {
-                    name: self.reader.read_string(),
-                    is_bot: false,
-                    id: "".to_string(),
-                };
-                eliminator = Player {
-                    name: self.reader.read_string(),
-                    is_bot: false,
-                    id: "".to_string(),
-                }
-            }
+            eliminated.id = self.parse_player(data);
+            eliminator.id = self.parse_player(data);
         } else {
             if header.version.major <= 4 && header.version.minor < 2 {
                 self.reader.skip(&8)
@@ -327,76 +334,79 @@ impl Parser {
             } else {
                 self.reader.skip(&41)
             }
+            eliminated.name = data.read_string();
+            eliminator.name = data.read_string();
         }
 
-        let gun_type = data.read_byte();
+        let gun_type_byte = data.read_byte();
+
+        let gun_type = match gun_type_byte {
+            0 => "None",
+            1 => "RangedAny",
+            2 => "Pistol",
+            3 => "Shotgun",
+            4 => "Rifle",
+            5 => "SMG",
+            6 => "Sniper",
+            7 => "GrenadeLauncher",
+            8 => "RocketLauncher",
+            9 => "Bow",
+            10 => "Minigun",
+            11 => "LMG",
+            12 => "BiplaneGun",
+            13 => "MeleeAny",
+            14 => "Harvesting",
+            15 => "MAX",
+            _ => "Unknown",
+        }
+            .to_string();
         let knocked = data.read_bool();
 
         self.eliminations.push(Elimination {
-            eliminated: eliminated,
-            eliminator: eliminator,
-            gun_type: format!("{:02X?}", gun_type),
+            id,
+            eliminated,
+            eliminator,
+            gun_type,
             knocked,
             timestamp,
+            offset,
         });
     }
 
-    pub fn parse_player(&mut self, data: &mut Reader) -> Player {
+    pub fn parse_player(&mut self, data: &mut Reader) -> String {
         let player_type = data.read_byte();
-        let mut player = Player {
-            name: String::from(""),
-            id: String::from(""),
-            is_bot: false,
-        };
-        
-        if player_type == 3 {
-            player.is_bot = true
-        } else if player_type == 10 {
-            player.name = data.read_string();
-            player.id = data.read_id()
-        } else {
-            player.id = data.read_id()
+
+        match player_type {
+            3 => "Bot".to_string(),
+            16 => data.read_string(),
+            17 => {
+                data.skip(&1);
+                data.read_id()
+            }
+            _ => "Invalid".to_string(),
         }
-        player
     }
 
     pub fn parse_team_match_stats(&mut self, data: &mut Reader) -> TeamMatchStats {
-        data.skip(&4);
-        let position = data.read_u32();
-        let total_players = data.read_u32();
-
-        return TeamMatchStats {
-            position,
-            total_players,
-        };
+        TeamMatchStats {
+            position: data.read_u32(),
+            total_players: data.read_u32(),
+        }
     }
 
     pub fn parse_match_stats(&mut self, data: &mut Reader) -> MatchStats {
-        data.skip(&4);
-        let accuracy = data.read_f32();
-        let assists = data.read_u32();
-        let eliminations = data.read_u32();
-        let weapon_damage = data.read_u32();
-        let other_damage = data.read_u32();
-        let revives = data.read_u32();
-        let damage_taken = data.read_u32();
-        let damage_to_structures = data.read_u32();
-        let materials_gathered = data.read_u32();
-        let materials_used = data.read_u32();
-        let total_traveled = data.read_u32();
-
-        return MatchStats {
-            accuracy,
-            assists,
-            eliminations,
-            weapon_damage,
-            other_damage,
-            revives,
-            damage_taken,
-            damage_to_structures,
-            materials_gathered,
-            materials_used,
-            total_traveled,
-        };
+        MatchStats {
+            accuracy: data.read_f32(),
+            assists: data.read_u32(),
+            eliminations: data.read_u32(),
+            weapon_damage: data.read_u32(),
+            other_damage: data.read_u32(),
+            revives: data.read_u32(),
+            damage_taken: data.read_u32(),
+            damage_to_structures: data.read_u32(),
+            materials_gathered: data.read_u32(),
+            materials_used: data.read_u32(),
+            total_traveled: data.read_u32(),
+        }
     }
 }

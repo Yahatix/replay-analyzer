@@ -77,7 +77,7 @@
                 <ToggleFavourite player={elim.eliminator} bind:replay />
               {/if}
             </div>
-            <span class="w-1/5 font-bold text-center">killed</span>
+            <span class="w-1/5 font-bold text-center">killed with {elim.gun_type}</span>
             <div
               class="w-2/5 text-white font-bold p-2 flex justify-between"
               class:bg-red-500={!$favourites.includes(elim.eliminated.id) &&
