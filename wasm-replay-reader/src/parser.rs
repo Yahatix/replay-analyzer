@@ -67,7 +67,6 @@ pub struct Player {
     pub id: String,
     pub name: String,
     pub is_bot: bool,
-    pub player_type: u8,
     pub rotation: Vec4d,
     pub location: Vec3d,
     pub scale: Vec3d,
@@ -79,7 +78,6 @@ impl Player {
             id: "".to_string(),
             name: "".to_string(),
             is_bot: false,
-            player_type: 0,
             rotation: Vec4d {
                 x: 0.0,
                 y: 0.0,
@@ -102,7 +100,6 @@ impl Player {
 
 #[derive(Serialize, Debug)]
 pub struct Elimination {
-    pub id: String,
     pub eliminated: Player,
     pub eliminator: Player,
     pub gun_type: String,
@@ -278,7 +275,7 @@ impl Parser {
     }
 
     pub fn parse_event(&mut self) {
-        let id = self.reader.read_string();
+        let _id = self.reader.read_string();
         let group = self.reader.read_string();
         let metadata = self.reader.read_string();
         let start_time = self.reader.read_u32();
@@ -289,7 +286,7 @@ impl Parser {
         let mut buffer_reader = self.reader.decrypt_buffer(encrypted_buffer);
 
         if group == "playerElim" {
-            self.parse_elimination(&mut buffer_reader, start_time, id);
+            self.parse_elimination(&mut buffer_reader, start_time);
         } else if metadata == "AthenaMatchStats" {
             self.match_stats = Some(self.parse_match_stats(&mut buffer_reader));
         } else if metadata == "AthenaMatchTeamStats" {
@@ -299,28 +296,28 @@ impl Parser {
         }
     }
 
-    pub fn parse_elimination(
-        &mut self,
-        data: &mut Reader,
-        timestamp: u32,
-        id: String,
-    ) {
+    pub fn parse_elimination(&mut self, data: &mut Reader, timestamp: u32) {
         let header = self.header.as_ref().expect("Header was not found");
         let offset = self.reader.offset;
 
         let mut eliminated = Player::new();
         let mut eliminator = Player::new();
 
+        log::info!("engine_network_version: {}", header.engine_network_version);
+
         if header.engine_network_version >= 11 && header.version.major >= 9 {
             if header.engine_network_version >= 23 {
-                eliminated.rotation = data.read_vec_4d();
-                eliminated.location = data.read_vec_3d();
-                eliminated.scale = data.read_vec_3d();
+                // eliminated.rotation = data.read_vec_4d();
+                // eliminated.location = data.read_vec_3d();
+                // eliminated.scale = data.read_vec_3d();
 
-                eliminator.rotation = data.read_vec_4d();
-                eliminator.location = data.read_vec_3d();
-                eliminator.scale = data.read_vec_3d();
-                data.skip(&5);
+                // data.skip(&5);
+
+                // eliminator.rotation = data.read_vec_4d();
+                // eliminator.location = data.read_vec_3d();
+                // eliminator.scale = data.read_vec_3d();
+
+                data.skip(&165);
             } else {
                 data.skip(&85)
             }
@@ -328,11 +325,11 @@ impl Parser {
             eliminator.id = self.parse_player(data);
         } else {
             if header.version.major <= 4 && header.version.minor < 2 {
-                self.reader.skip(&8)
+                self.reader.skip(&12)
             } else if header.version.major == 4 && header.version.minor <= 2 {
-                self.reader.skip(&36)
+                self.reader.skip(&40)
             } else {
-                self.reader.skip(&41)
+                self.reader.skip(&45)
             }
             eliminated.name = data.read_string();
             eliminator.name = data.read_string();
@@ -359,11 +356,11 @@ impl Parser {
             15 => "MAX",
             _ => "Unknown",
         }
-            .to_string();
+        .to_string();
+
         let knocked = data.read_bool();
 
         self.eliminations.push(Elimination {
-            id,
             eliminated,
             eliminator,
             gun_type,

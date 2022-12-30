@@ -74,12 +74,6 @@ impl Reader {
         num
     }
 
-    pub fn read_f64(&mut self) -> f64 {
-        let num = LittleEndian::read_f64(&self.buffer[self.offset..self.offset + 8]);
-        self.skip(&4);
-        return num;
-    }
-
     pub fn read_byte(&mut self) -> u8 {
         let byte = self.buffer[self.offset..self.offset + 1][0];
         self.skip(&1);
@@ -101,7 +95,7 @@ impl Reader {
         let mut id = String::from("");
 
         for byte in bytes.iter() {
-            id.push_str(&format!("{:X}", byte));
+            id.push_str(&format!("{:02X}", byte));
         }
 
         id.to_lowercase()
@@ -153,32 +147,6 @@ impl Reader {
         vec
     }
 
-    pub fn read_vec_3f(&mut self) {
-        self.read_f32();
-        self.read_f32();
-        self.read_f32();
-    }
-
-    pub fn read_vec_4f(&mut self) {
-        self.read_f32();
-        self.read_f32();
-        self.read_f32();
-        self.read_f32();
-    }
-
-    pub fn read_vec_3d(&mut self) {
-        self.read_f64();
-        self.read_f64();
-        self.read_f64();
-    }
-
-    pub fn read_vec_4d(&mut self) {
-        self.read_f64();
-        self.read_f64();
-        self.read_f64();
-        self.read_f64();
-    }
-
     pub fn decrypt_buffer(&mut self, data: Vec<u8>) -> Self {
         let raw_key = match &self.encryption_key {
             Some(key) => key,
@@ -196,7 +164,8 @@ impl Reader {
             encryption_key: None,
         }
     }
-
+    
+    #[allow(dead_code)]
     pub fn read_vec_3d(&mut self) -> Vec3d {
         Vec3d {
             x: self.read_f64(),
@@ -204,6 +173,8 @@ impl Reader {
             z: self.read_f64(),
         }
     }
+    
+    #[allow(dead_code)]
     pub fn read_vec_4d(&mut self) -> Vec4d {
         Vec4d {
             x: self.read_f64(),
