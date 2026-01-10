@@ -1,5 +1,6 @@
 {
   "name": "wasm-replay-reader",
+  "type": "module",
   "collaborators": [
     "Tim Pflaum <tim@familie-pflaum.de>"
   ],
@@ -17,7 +18,9 @@
     "LICENSE_APACHE",
     "LICENSE_MIT"
   ],
-  "module": "wasm_replay_reader.js",
+  "main": "wasm_replay_reader.js",
   "types": "wasm_replay_reader.d.ts",
-  "sideEffects": false
+  "sideEffects": [
+    "./snippets/*"
+  ]
 }

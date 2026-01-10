@@ -1,4 +1,4 @@
- export interface ReplayEncryption {
+export interface ReplayEncryption {
     is_encrypted?: boolean;
     encryption_key?: Buffer;
 }
@@ -60,11 +60,11 @@ export interface ReplayTeamMatchStats {
     position: number;
     total_players: number;
 }
-export interface ReplayFile {
+export interface ReplayFile extends File {
     meta: ReplayMeta;
     header: ReplayHeader;
     match_stats: ReplayMatchStats | undefined;
     team_match_stats: ReplayTeamMatchStats | undefined;
     eliminations: ReplayElimination[];
-    player_names?: string[]
-  }
+    player_names?: string[];
+}

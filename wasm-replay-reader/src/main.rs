@@ -2,42 +2,60 @@ mod parser;
 mod reader;
 use crate::parser::Parser;
 use std::fs;
-pub fn main() {
-    for file in fs::read_dir("./replayFiles").unwrap() {
-        let file = file.expect("Failed to get entry");
-        if file.file_type().unwrap().is_dir() || !file.file_name().into_string().unwrap().contains(".replay") {
+use std::path::PathBuf;
+
+fn get_replay_dir() -> PathBuf {
+    // Nutze CARGO_MANIFEST_DIR um das richtige Verzeichnis zu finden
+    let manifest_dir = env!("CARGO_MANIFEST_DIR");
+    PathBuf::from(manifest_dir).join("replayFiles")
+}
+
+fn process_replay_files(replay_dir: &PathBuf) -> Result<(), Box<dyn std::error::Error>> {
+    let output_dir = replay_dir.join("output");
+    
+    // Erstelle output-Verzeichnis falls es nicht existiert
+    fs::create_dir_all(&output_dir)?;
+
+    for entry in fs::read_dir(replay_dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        
+        if path.is_dir() || !path.extension().map_or(false, |ext| ext == "replay") {
             continue;
         }
 
-        let replay_file = file.file_name().to_string_lossy().to_string();
-        let file_contents = fs::read(format!("./replayFiles/{}",replay_file)).unwrap();
-        let mut psr = Parser::new(file_contents);
-        psr.parse();
-        let output_file_path = format!("./replayFiles/output/{}.json", replay_file);
-        fs::write(output_file_path, serde_json::to_string_pretty(&psr).unwrap()).expect("TODO: panic message");
+        let file_name = path.file_name().unwrap().to_string_lossy().to_string();
+        println!("Processing replay file: {}", file_name);
+        
+        let file_contents = fs::read(&path)?;
+        let mut parser = Parser::new(file_contents);
+        parser.parse()?;
+        
+        let output_path = output_dir.join(format!("{}.json", file_name));
+        fs::write(output_path, serde_json::to_string_pretty(&parser)?)?;
+    }
+    
+    Ok(())
+}
+
+pub fn main() {
+    let replay_dir = get_replay_dir();
+    if let Err(e) = process_replay_files(&replay_dir) {
+        eprintln!("Error processing replay files: {}", e);
+        std::process::exit(1);
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::parser::Parser;
-    use std::fs;
+    use super::*;
 
     #[test]
-    fn test3() {
-        for file in fs::read_dir("./replayFiles").unwrap() {
-            let file = file.expect("Failed to get entry");
-            if file.file_type().unwrap().is_dir() || !file.file_name().into_string().unwrap().contains(".replay") {
-                continue;
-            }
-
-            let replay_file = file.file_name().to_string_lossy().to_string();
-            println!("Parsing replay file: {}", replay_file);
-            let file_contents = fs::read(format!("./replayFiles/{}",replay_file)).unwrap();
-            let mut psr = Parser::new(file_contents);
-            psr.parse();
-            let output_file_path = format!("./replayFiles/output/{}.json", replay_file);
-            fs::write(output_file_path, serde_json::to_string_pretty(&psr).unwrap()).expect("TODO: panic message");
+    fn test_replay_processing() {
+        let replay_dir = get_replay_dir();
+        match process_replay_files(&replay_dir) {
+            Ok(_) => println!("Test passed"),
+            Err(e) => panic!("Test failed: {}", e),
         }
     }
 }

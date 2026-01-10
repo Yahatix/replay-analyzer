@@ -20,7 +20,8 @@ pub fn parse(arr: &Uint8Array) -> Result<JsValue, JsValue> {
 
     let buffer = arr.to_vec();
     let mut psr = parser::Parser::new(buffer);
-    psr.parse();
+    psr.parse()
+        .map_err(|e| JsValue::from_str(&format!("Parse error: {}", e)))?;
 
     Ok(serde_wasm_bindgen::to_value(&psr)?)
 }

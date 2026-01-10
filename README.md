@@ -1,38 +1,68 @@
-# create-svelte
+# Fortnite Replay Analyzer
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte);
+This is a web-based tool designed to parse and analyze Fortnite replay files (`.replay`). It's built with SvelteKit and utilizes a Rust-based WebAssembly (WASM) module for client-side replay processing. This means your replay files are analyzed directly in your browser, ensuring privacy as no data is uploaded to a server.
 
-## Creating a project
+## ✨ Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+-   **Client-Side Analysis:** Replay files are parsed and analyzed entirely within the browser.
+-   **Detailed Statistics:** Get insights into game events, player performance, and more.
+-   **Leaderboards:** Compare stats from different players in the replay.
+-   **Visualizations:** (Coming Soon) Visual representations of game data like player paths and damage events.
+-   **No Uploads Required:** Your data stays on your machine, ensuring 100% privacy.
+
+## 🛠️ Tech Stack
+
+-   **Frontend:** [SvelteKit](https://kit.svelte.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/)
+-   **Core Logic:** [Rust](https://www.rust-lang.org/) compiled to [WebAssembly](https://webassembly.org/)
+-   **Build Tools:** [Vite](https://vitejs.dev/), [wasm-pack](https://rustwasm.github.io/wasm-pack/), [pnpm](https://pnpm.io/)
+
+## 🚀 Getting Started
+
+To run this project locally, you will need to have Node.js, pnpm, Rust, and `wasm-pack` installed.
+
+### Prerequisites
+
+-   [Node.js](https://nodejs.org/) (v16 or higher)
+-   [pnpm](https://pnpm.io/installation)
+-   [Rust](https://www.rust-lang.org/tools/install)
+-   [wasm-pack](https://rustwasm.github.io/wasm-pack/installer/)
+
+### Installation & Development
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/replay-analyzer.git
+    cd replay-analyzer
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    pnpm install
+    ```
+
+3.  **Build the WASM module and start the development server:**
+    This command compiles the Rust code in `wasm-replay-reader` into a WebAssembly module and then starts the SvelteKit development server.
+    ```bash
+    pnpm dev:wasm
+    ```
+
+4.  **Open the app:**
+    Navigate to `http://localhost:5173` (or the address shown in your terminal) in your browser.
+
+### Building for Production
+
+To create a production version of the app:
 
 ```bash
-# create a new project in the current directory
-npm init svelte@next
-
-# create a new project in my-app
-npm init svelte@next my-app
+pnpm build
 ```
 
-> Note: the `@next` is temporary
+This will create an optimized version of the app in the `build` directory.
 
-## Developing
+## Usage
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Once the application is running, simply click the "Upload Replay" button and select a `.replay` file from your computer. The application will process the file and display the available analysis.
 
-```bash
-npm run dev
+## 📄 License
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-Before creating a production version of your app, install an [adapter](https://kit.svelte.dev/docs#adapters) for your target environment. Then:
-
-```bash
-npm run build
-```
-
-> You can preview the built app with `npm run preview`, regardless of whether you installed an adapter. This should _not_ be used to serve your app in production.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE_APACHE) file for details.

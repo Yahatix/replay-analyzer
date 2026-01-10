@@ -2,10 +2,13 @@
 name = "wasm-replay-reader"
 version = "0.1.0"
 authors = ["Tim Pflaum <tim@familie-pflaum.de>"]
-edition = "2021"
+edition = "2024"
 description = ""
 repository = ""
 license = "MIT"
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -14,23 +17,25 @@ crate-type = ["cdylib", "rlib"]
 default = ["console_error_panic_hook", "wee_alloc"]
 
 [dependencies]
-wasm-bindgen = { version = "0.2.79", features = ["serde-serialize"] }
-js-sys = "0.3.56"
-web-sys = {version = "0.3.58", features = ["console"]}
-aes-soft = "0.6.4"
-block-modes = "0.7.0"
-byteorder = "1.4.3"
+wasm-bindgen = { version = "0.2.92", features = ["serde-serialize"] }
+js-sys = "0.3.68"
+web-sys = {version = "0.3.68", features = ["console"]}
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+byteorder = "1.5"
 lazy_static = "1.4.0"
-serde = { version = "1.0.137", features = ["derive"]}
-serde_json = "1.0.91"
-serde-wasm-bindgen = "0.4.5"
+serde = { version = "1.0.197", features = ["derive"]}
+serde_json = "1.0.115"
+serde-wasm-bindgen = "0.6.5"
+oozextract = "0.5"
+crc32fast = "1.3"
 wee_alloc = { version = "0.4.5", optional = true }
 console_error_panic_hook = {version="0.1.7", optional=true}
-console_log = "0.2"
+console_log = "1.0"
 log = "0.4"
 
 [build-dependencies]
-bindgen = "0.63.0"
+bindgen = "0.72.1"
 
 [profile.release]
 # Tell `rustc` to optimize for small code size.

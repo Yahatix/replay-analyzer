@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "magic": 480436863,
+    "file_version": 6,
+    "length_in_ms": 684310,
+    "network_version": 2,
+    "changelist": 23435628,
+    "name": "Ungespeicherte Wiederholung",
+    "is_live": false,
+    "timestamp": 3936778888,
+    "is_compressed": true,
+    "is_encrypted": true
+  },
+  "header": {
+    "magic": 754295101,
+    "network_version": 18,
+    "network_checksum": 452468116,
+    "engine_network_version": 30,
+    "game_network_protocol": 0,
+    "id": "f02e266e8005f14d9283fb5bbac47b35",
+    "version": {
+      "branch": "++Fortnite+Release-23.10",
+      "patch": 0,
+      "changelist": 23443094,
+      "major": 23,
+      "minor": 10
+    },
+    "level_names_and_times": [
+      [
+        "/Game/Creative/Maps/Creative_NoApollo_Terrain",
+        0
+      ]
+    ],
+    "flags": 139,
+    "game_specific_data": [
+      "SubGame=Athena"
+    ],
+    "platform": "",
+    "file_version_ue4": 522,
+    "file_version_ue5": 1008,
+    "package_version_licensee_ue": 0
+  },
+  "match_stats": {
+    "accuracy": 0.0,
+    "assists": 0,
+    "eliminations": 0,
+    "weapon_damage": 0,
+    "other_damage": 0,
+    "revives": 0,
+    "damage_taken": 0,
+    "damage_to_structures": 0,
+    "materials_gathered": 84,
+    "materials_used": 0,
+    "total_traveled": 0
+  },
+  "team_match_stats": {
+    "position": 0,
+    "total_players": 1
+  },
+  "checkpoints": [
+    {
+      "id": "checkpoint0",
+      "group": "checkpoint",
+      "metadata": "3",
+      "start": 60056,
+      "end": 60056,
+      "size_in_bytes": 254944
+    },
+    {
+      "id": "checkpoint1",
+      "group": "checkpoint",
+      "metadata": "6",
+      "start": 120058,
+      "end": 120058,
+      "size_in_bytes": 261520
+    },
+    {
+      "id": "checkpoint2",
+      "group": "checkpoint",
+      "metadata": "9",
+      "start": 180059,
+      "end": 180059,
+      "size_in_bytes": 265216
+    },
+    {
+      "id": "checkpoint3",
+      "group": "checkpoint",
+      "metadata": "12",
+      "start": 240058,
+      "end": 240058,
+      "size_in_bytes": 268464
+    },
+    {
+      "id": "checkpoint4",
+      "group": "checkpoint",
+      "metadata": "15",
+      "start": 300009,
+      "end": 300009,
+      "size_in_bytes": 268784
+    },
+    {
+      "id": "checkpoint5",
+      "group": "checkpoint",
+      "metadata": "18",
+      "start": 360013,
+      "end": 360013,
+      "size_in_bytes": 271984
+    },
+    {
+      "id": "checkpoint6",
+      "group": "checkpoint",
+      "metadata": "21",
+      "start": 420017,
+      "end": 420017,
+      "size_in_bytes": 273920
+    },
+    {
+      "id": "checkpoint7",
+      "group": "checkpoint",
+      "metadata": "24",
+      "start": 480019,
+      "end": 480019,
+      "size_in_bytes": 268304
+    },
+    {
+      "id": "checkpoint8",
+      "group": "checkpoint",
+      "metadata": "27",
+      "start": 540155,
+      "end": 540155,
+      "size_in_bytes": 271824
+    },
+    {
+      "id": "checkpoint9",
+      "group": "checkpoint",
+      "metadata": "31",
+      "start": 600023,
+      "end": 600023,
+      "size_in_bytes": 269568
+    },
+    {
+      "id": "checkpoint10",
+      "group": "checkpoint",
+      "metadata": "35",
+      "start": 660025,
+      "end": 660025,
+      "size_in_bytes": 272368
+    }
+  ],
+  "eliminations": []
+}

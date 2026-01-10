@@ -1,0 +1,3176 @@
+{
+  "meta": {
+    "magic": 480436863,
+    "file_version": 6,
+    "length_in_ms": 349339,
+    "network_version": 2,
+    "changelist": 23435628,
+    "name": "Ungespeicherte Wiederholung",
+    "is_live": false,
+    "timestamp": 3936858184,
+    "is_compressed": true,
+    "is_encrypted": true
+  },
+  "header": {
+    "magic": 754295101,
+    "network_version": 18,
+    "network_checksum": 452468116,
+    "engine_network_version": 30,
+    "game_network_protocol": 0,
+    "id": "ffc3827304e28249baed20fb48381829",
+    "version": {
+      "branch": "++Fortnite+Release-23.10",
+      "patch": 0,
+      "changelist": 23443094,
+      "major": 23,
+      "minor": 10
+    },
+    "level_names_and_times": [
+      [
+        "/Game/Athena/Asteria/Maps/Asteria_Terrain",
+        0
+      ]
+    ],
+    "flags": 139,
+    "game_specific_data": [
+      "SubGame=Athena"
+    ],
+    "platform": "",
+    "file_version_ue4": 522,
+    "file_version_ue5": 1008,
+    "package_version_licensee_ue": 0
+  },
+  "match_stats": {
+    "accuracy": 0.0,
+    "assists": 1048156570,
+    "eliminations": 0,
+    "weapon_damage": 2,
+    "other_damage": 375,
+    "revives": 0,
+    "damage_taken": 0,
+    "damage_to_structures": 419,
+    "materials_gathered": 4551,
+    "materials_used": 728,
+    "total_traveled": 330
+  },
+  "team_match_stats": {
+    "position": 0,
+    "total_players": 34
+  },
+  "checkpoints": [
+    {
+      "id": "checkpoint0",
+      "group": "checkpoint",
+      "metadata": "3",
+      "start": 60045,
+      "end": 60045,
+      "size_in_bytes": 162480
+    },
+    {
+      "id": "checkpoint1",
+      "group": "checkpoint",
+      "metadata": "6",
+      "start": 120048,
+      "end": 120048,
+      "size_in_bytes": 220384
+    },
+    {
+      "id": "checkpoint2",
+      "group": "checkpoint",
+      "metadata": "9",
+      "start": 180046,
+      "end": 180046,
+      "size_in_bytes": 234912
+    },
+    {
+      "id": "checkpoint3",
+      "group": "checkpoint",
+      "metadata": "12",
+      "start": 240048,
+      "end": 240048,
+      "size_in_bytes": 240048
+    },
+    {
+      "id": "checkpoint4",
+      "group": "checkpoint",
+      "metadata": "15",
+      "start": 300007,
+      "end": 300007,
+      "size_in_bytes": 247472
+    }
+  ],
+  "eliminations": [
+    {
+      "eliminated": {
+        "id": "388022a204814bbdb2f6a5b2dc157e46",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.2468586549172056e-280,
+          "y": 1.7319757539388196e+249,
+          "z": 4.852592053938637e-192
+        },
+        "scale": {
+          "x": 1.3718093738e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ab139235e968458685aa2a644d77076d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 66476,
+      "offset": 893150
+    },
+    {
+      "eliminated": {
+        "id": "426914a0aa9e48cd831c12ba7d3b5b31",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2.2323220947084445e-277,
+          "y": 2.1474755983591527e+307,
+          "z": 2.1794564626582172e-63
+        },
+        "scale": {
+          "x": 1.37193957359e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ab139235e968458685aa2a644d77076d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 70327,
+      "offset": 893483
+    },
+    {
+      "eliminated": {
+        "id": "fc1ab8da92ac4f7992b413278bfd0c87",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 5.454878249775637e-25,
+          "y": 3.7302864146819343e+31,
+          "z": -1.944794419373603e-301
+        },
+        "scale": {
+          "x": 1.37204779489e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "a6108537b5d54d23bf9cc44c800d5e84",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 79128,
+      "offset": 893816
+    },
+    {
+      "eliminated": {
+        "id": "49bf238ef0db45ea8960e9fee9fb9172",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -5.901041265610411e+119,
+          "y": 1.6642221084238014e-19,
+          "z": -1.0369012051743477e+260
+        },
+        "scale": {
+          "x": 1.37128404372e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "e070158cbc1d4d669f95a8eda5cbaf74",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 79128,
+      "offset": 894149
+    },
+    {
+      "eliminated": {
+        "id": "218f6a9c9a574c77bd0e0fb8f8003308",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.3336343631289912e+90,
+          "y": -3.132442183269589e-256,
+          "z": -1.269458455657913e+179
+        },
+        "scale": {
+          "x": 1.372810855377e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "fe655fd0a33747a8a95dc1780860fccd",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 79410,
+      "offset": 894482
+    },
+    {
+      "eliminated": {
+        "id": "d95d75f49d19467d9f92208530171a1d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.418685173910278e+64,
+          "y": -4.042901038281782e+155,
+          "z": -6.083096612165509e-190
+        },
+        "scale": {
+          "x": 1.37156070241e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9f9b7a9fe83446e892833c09d720f1a0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 79889,
+      "offset": 894815
+    },
+    {
+      "eliminated": {
+        "id": "76297e3e371e436aa5518ca8c9a9f25c",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 8.297912926200244e+302,
+          "y": -1.2576526767512748e+57,
+          "z": -1.0049434092501753e+243
+        },
+        "scale": {
+          "x": 1.371675658687e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "f8f9f1d3361c4fe58d78076964d7fe7c",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 80194,
+      "offset": 995396
+    },
+    {
+      "eliminated": {
+        "id": "cd651f23dad34fc7aee3bd003e9219d6",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.646592044885651e+116,
+          "y": 453392.2309650241,
+          "z": -4.566010701786655e-156
+        },
+        "scale": {
+          "x": 1.373108050364e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "5841cd4b71bf44eeb3c206d1bc54d9d2",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Pistol",
+      "knocked": false,
+      "timestamp": 83399,
+      "offset": 995729
+    },
+    {
+      "eliminated": {
+        "id": "30082327c6e84bc6911513f7a59aefd9",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -5.995037323572404e+145,
+          "y": 3.445572766776479e-84,
+          "z": -3.996535789139449e-35
+        },
+        "scale": {
+          "x": 1.372045716474e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "3a8ad6503dda4164b9eec58b0d21c170",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 83872,
+      "offset": 996062
+    },
+    {
+      "eliminated": {
+        "id": "a62240ce4a9d479da9f655163739fd35",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -7.667204902625333e+37,
+          "y": -5.268650946996899e+121,
+          "z": 7.356752638566317e-6
+        },
+        "scale": {
+          "x": 1.373803550155e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ddc4b34c376d46f58575a29afa79a971",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": -0.7074389035931599,
+          "w": 0.7067745027113727
+        },
+        "location": {
+          "x": 95808.75,
+          "y": 10734.24,
+          "z": 7360.150000000001
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Pistol",
+      "knocked": false,
+      "timestamp": 84841,
+      "offset": 996395
+    },
+    {
+      "eliminated": {
+        "id": "f2a285f736934b78ad5888cf95d805cd",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -5.330877449182018e+59,
+          "y": -2.127429939231942e-308,
+          "z": 6.431619436549026e+195
+        },
+        "scale": {
+          "x": 1.371809373794e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "0f389efb551c47e4a3d5de54bea58071",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 85003,
+      "offset": 996728
+    },
+    {
+      "eliminated": {
+        "id": "245cb31b6ae94464a7a7728b1c7eaa9d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -9.84260782585348e-183,
+          "y": -2.1275130023003116e-227,
+          "z": 2.872195174092539e-280
+        },
+        "scale": {
+          "x": 1.37233991959e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "f3f6b24846b447acbfb86e8274575a79",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "RangedAny",
+      "knocked": false,
+      "timestamp": 85299,
+      "offset": 997061
+    },
+    {
+      "eliminated": {
+        "id": "1a4cea95bc5c40499e3bccdb9dc7580a",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2.845473411721556e-152,
+          "y": -1.0464963714752844e+208,
+          "z": 6.846254482410761e-57
+        },
+        "scale": {
+          "x": 1.37161587665e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "2d1a18a3175d40a898f206b96f223e33",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 86450,
+      "offset": 997394
+    },
+    {
+      "eliminated": {
+        "id": "e00bdbdc2b9941d5811019aa6ab8015c",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.0976886971868347e-149,
+          "y": 2.6908340421556476e-247,
+          "z": -1.1064251930808693e-144
+        },
+        "scale": {
+          "x": 1.37156070241e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "987770aa2a584b0f9f4912c7c1ea4415",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 87565,
+      "offset": 997727
+    },
+    {
+      "eliminated": {
+        "id": "61ed885ecc3345e3a17c201515ac248d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.7361321103333864e-43,
+          "y": 4.302176220572312e+233,
+          "z": -2.7263226513741272e-71
+        },
+        "scale": {
+          "x": 1.37310975132e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "00de79e461654733973ec38274c5832d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 89244,
+      "offset": 998060
+    },
+    {
+      "eliminated": {
+        "id": "ab139235e968458685aa2a644d77076d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.1647980155081702e-269,
+          "y": 1.2583278742820111e+30,
+          "z": -4.105681127748896e-160
+        },
+        "scale": {
+          "x": 1.372059481815e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ba937107ce1342c9ad5cc212ca9feeae",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 90253,
+      "offset": 998393
+    },
+    {
+      "eliminated": {
+        "id": "fd9858a20d064ef290cb90d12af67710",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -2.886458954793305e-225,
+          "y": -2.7501871219965837e-217,
+          "z": 8.860706336058512e+267
+        },
+        "scale": {
+          "x": 1.37012048404e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "857ea3401b0843e696c6ff1ace72f3b0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 90589,
+      "offset": 998726
+    },
+    {
+      "eliminated": {
+        "id": "d44163b66174467b958db29053a6457a",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -3.2521954959793704e-161,
+          "y": -2.6240845561723966e+38,
+          "z": 1.8210333243938344e-11
+        },
+        "scale": {
+          "x": 1.372983714683e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "e46307723f7a43fc97952b7e6322b5bb",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 90589,
+      "offset": 999059
+    },
+    {
+      "eliminated": {
+        "id": "2d1a18a3175d40a898f206b96f223e33",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.4579374387720158e+153,
+          "y": -1.7357490419813132e-37,
+          "z": 9.533595559671309e+28
+        },
+        "scale": {
+          "x": 1.371587545345e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9f9b7a9fe83446e892833c09d720f1a0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Pistol",
+      "knocked": false,
+      "timestamp": 94635,
+      "offset": 999392
+    },
+    {
+      "eliminated": {
+        "id": "39931d40fe0f4e58998db1055fe38b21",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 3.103706603824175e+175,
+          "y": 1.3124700268682886e+43,
+          "z": 5.098268564241674e+51
+        },
+        "scale": {
+          "x": 1.3652711486e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "857ea3401b0843e696c6ff1ace72f3b0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 95574,
+      "offset": 999725
+    },
+    {
+      "eliminated": {
+        "id": "e356c6b7a74544548eaa2127dc9c36f8",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 5.552549664170688e+236,
+          "y": -5.273406258770551e+205,
+          "z": 2.8382643785021092e+79
+        },
+        "scale": {
+          "x": 1.37125190307e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "e070158cbc1d4d669f95a8eda5cbaf74",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Pistol",
+      "knocked": false,
+      "timestamp": 95986,
+      "offset": 1000058
+    },
+    {
+      "eliminated": {
+        "id": "e58ca60a4cd54a67843405921e83dbe7",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -6.994353276778838e-208,
+          "y": 3.6610459165067785e+303,
+          "z": 2.1827162782127944e-238
+        },
+        "scale": {
+          "x": 1.371543836474e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9c10f3bd043c4c53b75f82694ec4e0af",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 99266,
+      "offset": 1000391
+    },
+    {
+      "eliminated": {
+        "id": "45218642c7274e6abdec8fe3079d2100",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.3311141729161949e-257,
+          "y": 1.0048430609076447e-86,
+          "z": 2.2375483292434948e-284
+        },
+        "scale": {
+          "x": 1.373107981624e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "6169fb533c3b4e409c6d684e6f6e1055",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "RocketLauncher",
+      "knocked": false,
+      "timestamp": 102400,
+      "offset": 1131484
+    },
+    {
+      "eliminated": {
+        "id": "0d32b4c9f9de434cacceddb90b2f5e75",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2746167595106304.0,
+          "y": -4.587732152879525e-163,
+          "z": -1.3751197825641008e+72
+        },
+        "scale": {
+          "x": 1.37231060098e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "fe655fd0a33747a8a95dc1780860fccd",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 104044,
+      "offset": 1131817
+    },
+    {
+      "eliminated": {
+        "id": "e070158cbc1d4d669f95a8eda5cbaf74",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2.7487893560627644e-167,
+          "y": -2.207820974756428e+43,
+          "z": -2.062213041394201e+68
+        },
+        "scale": {
+          "x": 1.37128428345e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "09b48799b8d74c65b0a0a21d2d057c7b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 107274,
+      "offset": 1132150
+    },
+    {
+      "eliminated": {
+        "id": "df9e66590ff84a978f311bba876e88ff",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -7.56387552547473e+207,
+          "y": -4.925972060662876e-108,
+          "z": 1.274552390308827e-57
+        },
+        "scale": {
+          "x": 1.37846694296e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "df9e66590ff84a978f311bba876e88ff",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Unknown",
+      "knocked": false,
+      "timestamp": 117151,
+      "offset": 1132483
+    },
+    {
+      "eliminated": {
+        "id": "3f65f0f2278e4a0a8879fa827da700ef",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.213839301304083e-205,
+          "y": -1.1060510602451512e-154,
+          "z": 1.1666010196011847e+207
+        },
+        "scale": {
+          "x": 1.371273271546e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "6cdf289e5ab6475bbdde88704d6a5c6d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Pistol",
+      "knocked": false,
+      "timestamp": 118735,
+      "offset": 1132816
+    },
+    {
+      "eliminated": {
+        "id": "5387f000782146ee858b66fc99187019",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 6.536895505927925e-27,
+          "y": 2.4470761721944404e+260,
+          "z": -3.212586354128995e+167
+        },
+        "scale": {
+          "x": 1.371560026007e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9c10f3bd043c4c53b75f82694ec4e0af",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 122122,
+      "offset": 1525006
+    },
+    {
+      "eliminated": {
+        "id": "3ee1c9d0d0af4aa6920270fb5d181353",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -60526824521728.0,
+          "y": 2.427324164594247e+302,
+          "z": 2.2331333644986393e-219
+        },
+        "scale": {
+          "x": 1.371793184256e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "f8f9f1d3361c4fe58d78076964d7fe7c",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 125485,
+      "offset": 1525339
+    },
+    {
+      "eliminated": {
+        "id": "6cdf289e5ab6475bbdde88704d6a5c6d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2.7296316461883274e+20,
+          "y": -5.6708230544570325e-34,
+          "z": -9.99701749237303e+185
+        },
+        "scale": {
+          "x": 1.371548397297e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "fe655fd0a33747a8a95dc1780860fccd",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 137115,
+      "offset": 1525672
+    },
+    {
+      "eliminated": {
+        "id": "0f389efb551c47e4a3d5de54bea58071",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.500661040576686e-147,
+          "y": -2.877128211689127e+236,
+          "z": 2.274194291210885e-154
+        },
+        "scale": {
+          "x": 1.37141966584e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "09b48799b8d74c65b0a0a21d2d057c7b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 137361,
+      "offset": 1526005
+    },
+    {
+      "eliminated": {
+        "id": "7bc2eefda274437885ae538f3f24187f",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.1191846968459958e-243,
+          "y": 3.1937833079571394e+38,
+          "z": -7.780315474644037e-146
+        },
+        "scale": {
+          "x": 1.37172976823e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "abd44239d2ba475085a7e2558f003799",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 141519,
+      "offset": 1671706
+    },
+    {
+      "eliminated": {
+        "id": "a6108537b5d54d23bf9cc44c800d5e84",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -2.0435785774485155e+230,
+          "y": -2.550551383143849e-194,
+          "z": 3.099302678559794e+297
+        },
+        "scale": {
+          "x": 1.37256056924e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9f9b7a9fe83446e892833c09d720f1a0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 144362,
+      "offset": 1672039
+    },
+    {
+      "eliminated": {
+        "id": "c3cf9e1c608d4253b673b9eec2359343",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.417526336621092e+184,
+          "y": 1.1050990927253712e-280,
+          "z": -2.0470095389003644e+148
+        },
+        "scale": {
+          "x": 1.371251903064e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "590065bb15f24ebbb2e89207e58d1e02",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 146665,
+      "offset": 1672372
+    },
+    {
+      "eliminated": {
+        "id": "abd44239d2ba475085a7e2558f003799",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.5270200531863926e+134,
+          "y": 5.4501845918262955e+134,
+          "z": -1.6586281415761846e-6
+        },
+        "scale": {
+          "x": 1.371565883066e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "0cbb63155cb442fe93a80f7190c7d869",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 151481,
+      "offset": 1672705
+    },
+    {
+      "eliminated": {
+        "id": "f8f9f1d3361c4fe58d78076964d7fe7c",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -2.633384001719482e+301,
+          "y": 1.0827736060053437e-212,
+          "z": 3.6354133495466527e-298
+        },
+        "scale": {
+          "x": 1.371887562854e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9f9b7a9fe83446e892833c09d720f1a0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 153136,
+      "offset": 1673038
+    },
+    {
+      "eliminated": {
+        "id": "07920aa25f9c45959fed1d9c58ef4251",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.3547536278743363e-285,
+          "y": 3.1810509250896394e+163,
+          "z": -1.2915488267867251e-43
+        },
+        "scale": {
+          "x": 1.3716423942e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "eaea4b4894ea4c899407062870e0f7c4",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 161210,
+      "offset": 1818643
+    },
+    {
+      "eliminated": {
+        "id": "080f2b6985df4184873eb48f05b275f5",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -9.403549396611092e-194,
+          "y": 8.785530478096379e+89,
+          "z": 8.248819591504986e+63
+        },
+        "scale": {
+          "x": 1.37366954608e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ddc4b34c376d46f58575a29afa79a971",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": -0.9909026354277799,
+          "w": 0.134580708507126
+        },
+        "location": {
+          "x": 92998.63,
+          "y": 11695.27,
+          "z": 7001.150000000001
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Pistol",
+      "knocked": false,
+      "timestamp": 172452,
+      "offset": 1818976
+    },
+    {
+      "eliminated": {
+        "id": "547b3094d32d4956918b9a1ecd435d51",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 3.995430723177443e+300,
+          "y": 1.0309477818561136e+185,
+          "z": 2.288382889831973e-136
+        },
+        "scale": {
+          "x": 1.36887733854e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "64eeaa893eff4e04a144094565963d79",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": -0.9564796989725372,
+          "w": 0.2917988784306837
+        },
+        "location": {
+          "x": 115692.37126520752,
+          "y": 23141.9354218594,
+          "z": 675.501353066631
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 178213,
+      "offset": 1819309
+    },
+    {
+      "eliminated": {
+        "id": "53ccecb1cbbd461f94fe81f858a54709",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.5930754171415793e+219,
+          "y": -1.3212010970733388e-149,
+          "z": 3.058039618235008e-110
+        },
+        "scale": {
+          "x": 1.37204703694e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ba937107ce1342c9ad5cc212ca9feeae",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 178503,
+      "offset": 1819642
+    },
+    {
+      "eliminated": {
+        "id": "04f96496e9ea4cd2a1bd53635d16edf5",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.0195266771815072e-289,
+          "y": -1.0902048652058657e+213,
+          "z": -2.4419271000286042e-250
+        },
+        "scale": {
+          "x": 1.37336222746e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "b4c1c16cfc7f4ef4848d346e58a1d216",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 185272,
+      "offset": 2175320
+    },
+    {
+      "eliminated": {
+        "id": "75c81d1936474b57aca8b2448671b58b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -3.8160451246067905e+136,
+          "y": -3.1518565025419234e+254,
+          "z": 5.374311990487847e-179
+        },
+        "scale": {
+          "x": 1.37269796076e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ee85d3e7c6834ef49c3d9c8109f58ab0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 186384,
+      "offset": 2175653
+    },
+    {
+      "eliminated": {
+        "id": "eaea4b4894ea4c899407062870e0f7c4",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.0588849053912889e-57,
+          "y": -1.3866311772733034e+297,
+          "z": 1.0291228110424076e-42
+        },
+        "scale": {
+          "x": 1.371793184256e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "09a359adca0749ffb547f23fead1cc8c",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Pistol",
+      "knocked": false,
+      "timestamp": 193640,
+      "offset": 2175986
+    },
+    {
+      "eliminated": {
+        "id": "3eac5f32a24045e8ab079366b5bf00d5",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.1195256962245463e+28,
+          "y": 4.711964244884607e-103,
+          "z": -1.5080103872106952e-105
+        },
+        "scale": {
+          "x": 1.372058773705e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "a902c7374cb4461c97f83f4f08cc2457",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 194723,
+      "offset": 2176319
+    },
+    {
+      "eliminated": {
+        "id": "fe655fd0a33747a8a95dc1780860fccd",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.0733635521703708e-26,
+          "y": -1.9707122154079459e+43,
+          "z": 6.924431912618919e+255
+        },
+        "scale": {
+          "x": 1.371405730733e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "09b48799b8d74c65b0a0a21d2d057c7b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 200543,
+      "offset": 2272388
+    },
+    {
+      "eliminated": {
+        "id": "378d82e7bff647e3a42f1ee9ea4cfe4b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2.4791634069718965e+51,
+          "y": 4.501767834532169e+81,
+          "z": 5.475229120471559e-295
+        },
+        "scale": {
+          "x": 1.371560784007e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "3b19fbc75a934d0cbdd9418ff25b401a",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 202780,
+      "offset": 2272721
+    },
+    {
+      "eliminated": {
+        "id": "7b0275c6c2a14579ba5a935d4676229b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 4.011015062881817e+54,
+          "y": 3.0695340865025604e-83,
+          "z": -3.2065212215145854e-71
+        },
+        "scale": {
+          "x": 1.37196067403e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ba937107ce1342c9ad5cc212ca9feeae",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 208066,
+      "offset": 2273054
+    },
+    {
+      "eliminated": {
+        "id": "590065bb15f24ebbb2e89207e58d1e02",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2.0125227115419987e-239,
+          "y": -9.859842041854679e-53,
+          "z": 3.327660672508444e+149
+        },
+        "scale": {
+          "x": 1.37089188202e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "44179200ab8645efb728827b166f9eb2",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 219990,
+      "offset": 2273387
+    },
+    {
+      "eliminated": {
+        "id": "9c10f3bd043c4c53b75f82694ec4e0af",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -3.7540888713770616e-214,
+          "y": -23754405740665.94,
+          "z": -1.7719856060364745e-223
+        },
+        "scale": {
+          "x": 1.3705552902e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "0cbb63155cb442fe93a80f7190c7d869",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 234445,
+      "offset": 2376880
+    },
+    {
+      "eliminated": {
+        "id": "09b48799b8d74c65b0a0a21d2d057c7b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.1327846215070046e-251,
+          "y": -9.166406357963379e+77,
+          "z": -6.823319714135063e+286
+        },
+        "scale": {
+          "x": 1.37206322583e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9f9b7a9fe83446e892833c09d720f1a0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 241287,
+      "offset": 2707535
+    },
+    {
+      "eliminated": {
+        "id": "a902c7374cb4461c97f83f4f08cc2457",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -4.2871695374981923e+169,
+          "y": -1.6040008862102978e-304,
+          "z": 7.556999689665309e-307
+        },
+        "scale": {
+          "x": 1.37180436943e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ee85d3e7c6834ef49c3d9c8109f58ab0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 255313,
+      "offset": 2707868
+    },
+    {
+      "eliminated": {
+        "id": "441e025d6d094e40ad4466fc26231bb3",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -2.054374602239152e-122,
+          "y": -1.7554958197304259e-273,
+          "z": 2.8100872723005235e+279
+        },
+        "scale": {
+          "x": 1.37286196932e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ba937107ce1342c9ad5cc212ca9feeae",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 263292,
+      "offset": 2841041
+    },
+    {
+      "eliminated": {
+        "id": "f4ccea34017a4b07b7396df66c968f77",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.3271028003600593e+141,
+          "y": 1.8271813216337795e+45,
+          "z": -6.843984786929731e+189
+        },
+        "scale": {
+          "x": 1.371788789754e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "00de79e461654733973ec38274c5832d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Unknown",
+      "knocked": false,
+      "timestamp": 267721,
+      "offset": 2841374
+    },
+    {
+      "eliminated": {
+        "id": "e3bc65fd1750465aac07df8328d530c6",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.9103403708232733e+179,
+          "y": -2.557177050440324e+128,
+          "z": 4.766033248824777e+245
+        },
+        "scale": {
+          "x": 1.370962230745e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "3b19fbc75a934d0cbdd9418ff25b401a",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 268902,
+      "offset": 2841707
+    },
+    {
+      "eliminated": {
+        "id": "f584f47cd04149f3a5939d9f0bf3985b",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.0991597290795303e+19,
+          "y": 3.969787498973228e+151,
+          "z": 5.74903966337397e+252
+        },
+        "scale": {
+          "x": 1.37181455445e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "857ea3401b0843e696c6ff1ace72f3b0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 278626,
+      "offset": 2842040
+    },
+    {
+      "eliminated": {
+        "id": "1cbf892c5358433bbed5a3f29c0484db",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -8.433107257997193e+303,
+          "y": 1.4917763532199897e-125,
+          "z": -6.538932508804713e-75
+        },
+        "scale": {
+          "x": 1.3697782803e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "64eeaa893eff4e04a144094565963d79",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": -0.9932995797610459,
+          "w": 0.11556792308650939
+        },
+        "location": {
+          "x": 118002.33269544279,
+          "y": 21940.26009907501,
+          "z": 471.7111768362465
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 290620,
+      "offset": 2945293
+    },
+    {
+      "eliminated": {
+        "id": "ded907511c044cf086dc6eef01e85889",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.2773051636542845e+304,
+          "y": -2.2617291722379068e+234,
+          "z": -2.6294322984851273e-275
+        },
+        "scale": {
+          "x": 1.37191955816e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "3a8ad6503dda4164b9eec58b0d21c170",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 295467,
+      "offset": 2945626
+    },
+    {
+      "eliminated": {
+        "id": "9a774b3365384a4fb319c2532728f2ce",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -1.081502849750064e+167,
+          "y": 6.81861771985473e-259,
+          "z": -1.0287064911440851e+238
+        },
+        "scale": {
+          "x": 1.37107631796e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "0cbb63155cb442fe93a80f7190c7d869",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Unknown",
+      "knocked": false,
+      "timestamp": 298250,
+      "offset": 2945959
+    },
+    {
+      "eliminated": {
+        "id": "09a359adca0749ffb547f23fead1cc8c",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 3.931638422347698e+92,
+          "y": 3.0343991997587316e-280,
+          "z": 7.389630273997988e-281
+        },
+        "scale": {
+          "x": 1.37236047536e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "6169fb533c3b4e409c6d684e6f6e1055",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 304180,
+      "offset": 3313542
+    },
+    {
+      "eliminated": {
+        "id": "0cbb63155cb442fe93a80f7190c7d869",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.2968206125126493e-19,
+          "y": -1.6088285111551987e-103,
+          "z": -4.333637096542596e+92
+        },
+        "scale": {
+          "x": 1.37027332964e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "8e89093d13e14712810b3a737e5e1a58",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Rifle",
+      "knocked": false,
+      "timestamp": 307441,
+      "offset": 3313875
+    },
+    {
+      "eliminated": {
+        "id": "44179200ab8645efb728827b166f9eb2",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 1.4713911952357678e-105,
+          "y": -6.52627842133575e+126,
+          "z": -5.232924440845079e+272
+        },
+        "scale": {
+          "x": 1.372723366316e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "3b19fbc75a934d0cbdd9418ff25b401a",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Shotgun",
+      "knocked": false,
+      "timestamp": 309891,
+      "offset": 3314208
+    },
+    {
+      "eliminated": {
+        "id": "bf8499675b084a249b7534be95ef9a1f",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 2.3546720380693758e+275,
+          "y": 1.7369199753874943e-242,
+          "z": -1.935771672309603e+165
+        },
+        "scale": {
+          "x": 1.371247823297e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "9f9b7a9fe83446e892833c09d720f1a0",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "SMG",
+      "knocked": false,
+      "timestamp": 317876,
+      "offset": 3314541
+    },
+    {
+      "eliminated": {
+        "id": "37da8264095f49c19b937ea70b7f56ba",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": 3.752158803414903e-155,
+          "y": -1.1685477858079866e-256,
+          "z": -1.8701822398776878e-270
+        },
+        "scale": {
+          "x": 1.372165816273e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "00de79e461654733973ec38274c5832d",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "location": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Unknown",
+      "knocked": false,
+      "timestamp": 324156,
+      "offset": 3427746
+    },
+    {
+      "eliminated": {
+        "id": "64eeaa893eff4e04a144094565963d79",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 8.4879831683e-314,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "location": {
+          "x": -2.545341612742361e-275,
+          "y": 1.6111962883346076e+121,
+          "z": 4.460502953754141e-118
+        },
+        "scale": {
+          "x": 1.368753217685e-312,
+          "y": 1.35675105885e-312,
+          "z": 1.35675105885e-312
+        }
+      },
+      "eliminator": {
+        "id": "ddc4b34c376d46f58575a29afa79a971",
+        "name": "",
+        "is_bot": false,
+        "rotation": {
+          "x": 0.0,
+          "y": -0.0,
+          "z": 0.9550736881406169,
+          "w": 0.29636843661476475
+        },
+        "location": {
+          "x": 117944.0,
+          "y": 23583.260000000002,
+          "z": 628.71
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "gun_type": "Unknown",
+      "knocked": false,
+      "timestamp": 343088,
+      "offset": 3514955
+    }
+  ]
+}
